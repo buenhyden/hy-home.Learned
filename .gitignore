@@ -58,5 +58,6 @@ examples/.generated/
 
 .claude/settings.local.json
 
+.worktrees/
 
 certs/
