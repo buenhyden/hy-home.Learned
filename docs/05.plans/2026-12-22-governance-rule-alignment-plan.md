@@ -32,6 +32,7 @@ A prompt audit found rules that gave different answers to the same question, and
 | PLN-008 | Delete the unused git-cliff configuration; commitizen is set to update the changelog | `cliff.toml` | Nothing in the repository uses it |
 | PLN-009 | Correct the placeholder project description and the bug report example | `pyproject.toml`, `.github/ISSUE_TEMPLATE/bug_report.yml` | VAL-PLN-003 |
 | PLN-010 | Pin the GitHub Actions to commit hashes, stop checkout from storing credentials, and delete the zizmor ignore file, which had no effect | `.github/workflows/*.yml`, `.zizmor.yml` | VAL-PLN-005 |
+| PLN-011 | Match the commit template to the types commitizen accepts and to this Python repository, and remove leftover settings and comments from another project | `.gitmessage`, `pyproject.toml` | VAL-PLN-003 and VAL-PLN-006 |
 
 Rule, scope, and provider paths are under `docs/00.agent-governance/`.
 
@@ -44,6 +45,7 @@ Rule, scope, and provider paths are under `docs/00.agent-governance/`.
 | VAL-PLN-003 | Repository | Commit and pre-push hooks | `pre-commit run --all-files` with `--hook-stage commit` and `--hook-stage pre-push` | All hooks pass |
 | VAL-PLN-004 | Config | Type check and lint | `mypy --strict .` and `ruff check .` on a scratch copy with one sample file | Both pass |
 | VAL-PLN-005 | Security | Workflow scan without an ignore file | `zizmor --offline .github/workflows` | No findings reported |
+| VAL-PLN-006 | Config | Every example in the commit template is a valid message | `cz check --message` on each `ex)` line | All examples pass |
 
 ## Risks & Mitigations
 

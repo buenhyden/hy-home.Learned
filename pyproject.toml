@@ -52,7 +52,7 @@
   # 'src = ["app"]' 대신 아래와 같이 섹션을 분리합니다.
   [tool.ty.src]
     exclude             =[]      # 제외할 경로 (필요 시 작성)
-    include             =["TIL"] # Changed from ["TIL"] to match project structure
+    include             =["TIL"]
     respect-ignore-files=true    # .gitignore 준수 여부
 
 [tool.bandit]
@@ -115,14 +115,11 @@
       # Google 스타일 또는 NumPy 스타일 중 선택 가능
       convention="google"
 
-    [tool.ruff.lint.isort]
-      known-first-party=["common", "src"]
-
     [tool.ruff.lint.mccabe]
       max-complexity=10 # 복잡도 임계값 설정 (보통 10 이하 권장)
 
     [tool.ruff.lint.flake8-tidy-imports]
-      ban-relative-imports="all" # CQRS 아키텍처 보호를 위해 절대 경로 임포트 강제
+      ban-relative-imports="all" # 절대 경로 임포트 강제
 
   [tool.ruff.format]
     docstring-code-format=true

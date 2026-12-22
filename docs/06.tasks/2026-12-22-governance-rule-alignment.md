@@ -23,6 +23,7 @@
 | T-008 | Delete `cliff.toml` | ops | PLN-008 | No workflow, hook, or script refers to it | buenhyden | Done |
 | T-009 | Correct the project description and the bug report example | ops | PLN-009 | VAL-PLN-003 | buenhyden | Done |
 | T-010 | Pin GitHub Actions, turn off stored checkout credentials, and delete `.zizmor.yml` | ops | PLN-010 | VAL-PLN-005 | buenhyden | Done |
+| T-011 | Correct the commit template and remove leftover ruff and ty settings and comments | ops | PLN-011 | VAL-PLN-003, VAL-PLN-006 | buenhyden | Done |
 
 ## Verification Summary
 
@@ -31,3 +32,4 @@
 - **VAL-PLN-003**: All commit-stage and pre-push hooks passed or had no files to check. `pip-audit` found no known vulnerabilities outside the ignore list in `.pre-commit-config.yaml`.
 - **VAL-PLN-004**: Before the change, mypy failed with `No module named 'pydantic'`. After it, mypy and ruff pass.
 - **VAL-PLN-005**: zizmor reported 6 findings before the change (5 high, 1 low), with or without `.zizmor.yml`. After it, zizmor reports none.
+- **VAL-PLN-006**: The old `release:` example failed `cz check`. All 12 examples now pass.
