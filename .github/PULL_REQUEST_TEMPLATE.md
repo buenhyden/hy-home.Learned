@@ -16,6 +16,7 @@ Provide a brief overview of the changes introduced in this PR.
 - [ ] ♻️ Refactor (Code improvement without functional changes)
 - [ ] 🧪 Test (Adding or fixing tests)
 - [ ] ⚙️ CI/CD (Pipeline or infrastructure changes)
+- [ ] 🔧 Chore (Dependencies, settings, or cleanup)
 
 ## Checklist
 
