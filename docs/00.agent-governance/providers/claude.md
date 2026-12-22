@@ -4,7 +4,7 @@ This file contains Claude Code-specific runtime behavior only.
 
 ## Core Behavior
 
-- When a `CLAUDE.md` exists, Claude Code does not load `AGENTS.md` by itself. The `@AGENTS.md` import is what loads it here, so keep that import.
+- By default, when a `CLAUDE.md` exists, Claude Code does not load `AGENTS.md` by itself. The `@AGENTS.md` import is what loads it here, so keep that import.
 - Use a thin repository shim in `CLAUDE.md`:
   - `@AGENTS.md`
   - `@./docs/00.agent-governance/providers/claude.md`
@@ -12,7 +12,7 @@ This file contains Claude Code-specific runtime behavior only.
 
 ## Loading And Modularity
 
-- `@path` imports are expanded at session startup.
+- `@path` imports are expanded and loaded together with the `CLAUDE.md` that references them.
 - For larger rule sets, prefer path-scoped files under `.claude/rules/`.
 - Subdirectory `CLAUDE.md` files are loaded on demand when Claude reads files in those areas.
 

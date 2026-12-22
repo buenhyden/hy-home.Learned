@@ -1,23 +1,12 @@
-# Utilities & Automation Scripts (`scripts/`)
+# scripts: 유지보수 스크립트
 
-This directory is reserved for repository maintenance, utility scripts, and automation triggers.
+저장소 유지보수와 자동화에 쓰는 스크립트를 두는 위치입니다. 현재는 이 안내 문서만 있습니다.
 
-## 1. Necessity and Purpose
+학습 노트는 `TIL/`에, 운영 절차는 `docs/09.runbooks/`에 둡니다.
 
-This folder is necessary to encapsulate build, test, and environment scaffolding tools.
+## 작성 기준
 
-- Separation of Concerns: It deliberately separates development tooling from learning notes (`TIL/`) and operational procedures (`docs/09.runbooks/`).
-- Consistent Execution: It serves as the common execution layer for tasks like dataset syncing, pre-commit hook setups, or database seeding across developer machines.
-
-## 2. Required Content
-
-- **Content**: Small, target-specific bash, Python, or Node scripts (`.sh`, `.py`, `.js`).
-- Ensure cross-platform compatibility where possible, or document explicit OS dependencies at the top of the file.
-
-## 3. Agent Workflow Standardization
-
-Any automation scripts or workflows added to this directory must be idempotent and deterministic:
-
-- **Idempotency**: Running a script twice should have the exact same effect as running it once (e.g., no corrupted state or duplicate data).
-- **Clear Boundaries**: Scripts should have single responsibilities and handle failures gracefully.
-- **No Hardcoded Secrets**: Scripts here must not contain hardcoded API keys or passwords. They must fetch credentials securely from environment variables.
+- 한 스크립트는 한 가지 일만 하고, 실패하면 원인을 알 수 있게 종료합니다.
+- 여러 번 실행해도 한 번 실행한 것과 결과가 같아야 합니다.
+- 되도록 여러 운영체제에서 동작하게 만들고, 특정 운영체제가 필요하면 파일 맨 위에 적습니다.
+- API 키나 비밀번호를 코드에 넣지 않고 환경 변수에서 읽습니다.

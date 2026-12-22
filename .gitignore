@@ -27,6 +27,9 @@ yarn-error.log
 coverage/
 .nyc_output/
 .pytest_cache/
+.coverage
+.coverage.*
+/report.html
 .vitest/
 tests/.tmp_validate_docs/
 tests/.tmp*/
@@ -56,6 +59,7 @@ uploads/
 !.opencode/skills/.gitkeep
 
 .claude/settings.local.json
+CLAUDE.local.md
 
 .worktrees/
 

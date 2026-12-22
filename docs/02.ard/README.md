@@ -1,4 +1,7 @@
-# 02.ARD (Architecture Reference Document)
+# 02. ARD (Architecture Reference Document)
+
+> [!NOTE]
+> All AI agent interactions with this stage must comply with the [Agent Governance Hub](../00.agent-governance/README.md).
 
 ## 목적
 

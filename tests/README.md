@@ -1,26 +1,23 @@
-# Global Testing Strategy
+# tests: 전역 테스트
 
-This directory serves as the root for all project-wide tests (e.g., global integration suites, E2E tests, and load tests).
+여러 구성 요소에 걸친 테스트를 두는 위치입니다. 현재는 이 안내 문서만 있습니다.
 
-**Important Note on Co-location**: Unit tests specific to a single component must be co-located in the same directory as the component file. This `tests/` directory is reserved for tests that span across multiple components or the entire application. It sets the global standard, but it does NOT replace the strict co-location rule for unit logic.
+한 구성 요소만 다루는 단위 테스트는 여기가 아니라 `TIL/`의 소스 파일 옆에 둡니다.
 
-## 1. The Testing Pyramid
+## 테스트 구성
 
-We strictly enforce the testing pyramid methodology to balance execution speed with confidence:
+- **단위 테스트 (약 70%)**: 함수나 구성 요소 하나를 빠르게 검사합니다. 소스 옆에 두고, 공용 유틸리티 테스트만 `tests/unit/`에 둡니다.
+- **통합 테스트 (약 20%)**: 여러 단위나 데이터베이스 같은 외부 의존성이 함께 동작하는지 검사합니다. `tests/integration/`에 둡니다.
+- **E2E 테스트 (약 10%)**: 실제 사용 흐름을 검사합니다. `tests/e2e/`에 둡니다.
+- **부하 테스트**: `tests/load/`에 둡니다. 기본 pytest 실행에서는 제외됩니다.
 
-- **Unit Tests (~70%)**: Fast, isolated tests focusing on single functions or components. Co-locate them with the source code unless they are generic shared-utility tests that belong in a dedicated `unit/` folder here.
-- **Integration Tests (~20%)**: Slower tests verifying that multiple units (or external dependencies like databases) work together. Stored in `integration/`.
-- **End-to-End (E2E) Tests (~10%)**: Heaviest tests running against a fully deployed environment (or robust mock) simulating real user journeys. Stored in `e2e/`.
+## 품질 기준
 
-## 2. Mandatory Quality Gates
+- **커버리지**: 80% 이상이어야 합니다. `pyproject.toml`의 `fail_under`가 pytest 실행 때 이 기준을 적용합니다.
+- **검증**: AAA(Arrange-Act-Assert) 형식을 쓰고, 기대하는 상태나 출력값을 확인합니다. 오류가 나지 않는지만 보는 테스트는 만들지 않습니다.
+- **병합 조건**: 필수 테스트가 모두 통과한 코드만 `main`에 병합합니다. CI는 저장소에 Python 파일이 있을 때만 pytest를 실행합니다.
 
-- **Coverage Minimum**: The global project code coverage must be **>= 80%**. `pyproject.toml` sets this limit (`fail_under`) for pytest runs. CI runs pytest only when the repository tracks Python files.
-- **Explicit Assertions**: Tests must use the **AAA (Arrange-Act-Assert)** pattern. "Blind" tests that merely check if a function doesn't crash are prohibited. Assertions must verify the expected state or output value.
-- **CI Integrity**: No code may merge to `main` without a 100% pass rate on all required test suites.
+## 테스트 격리
 
-## 3. Test Isolation
-
-Every test must be capable of running independently and in any order.
-
-- **Never** rely on state mutated by previous tests.
-- Always implement explicit setup and teardown (for example, pytest fixtures that `yield`) to reset databases or mock interfaces.
+- 각 테스트는 순서와 관계없이 혼자 실행할 수 있어야 하며, 앞선 테스트가 바꾼 상태에 의존하지 않습니다.
+- 데이터베이스나 모의 객체는 `yield`를 쓰는 pytest fixture 등으로 준비하고 정리합니다.
