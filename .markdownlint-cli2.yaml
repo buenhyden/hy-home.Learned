@@ -17,7 +17,6 @@ ignores:
   - ".mypy_cache/"
   - ".vscode/"
   - "node_modules/"
-  - ".sisyphus/"
   - "dist/"
   - "coverage/"
   - "storybook-static/"

@@ -54,10 +54,6 @@ Thumbs.db
 uploads/
 .history/
 
-# opencode Skills
-.opencode/skills/
-!.opencode/skills/.gitkeep
-
 .claude/settings.local.json
 CLAUDE.local.md
 
