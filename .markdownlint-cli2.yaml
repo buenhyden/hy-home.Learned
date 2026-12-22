@@ -19,7 +19,6 @@ ignores:
   - "node_modules/"
   - "dist/"
   - "coverage/"
-  - "storybook-static/"
   - "AGENTS.md"
   - "CLAUDE.md"
   - "docs/00.agent-governance/memory/template.md"

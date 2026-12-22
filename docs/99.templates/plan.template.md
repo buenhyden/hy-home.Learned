@@ -1,6 +1,6 @@
 <!-- Target: docs/05.plans/YYYY-MM-DD-<feature>.md -->
 
-# [Feature Name] Implementation Plan
+# [Feature or Component] Plan
 
 > Use this template for `docs/05.plans/YYYY-MM-DD-<feature>.md`.
 >
@@ -10,8 +10,6 @@
 > - Plan explains execution order, risk control, and rollout strategy.
 
 ---
-
-# [Feature or Component] Plan
 
 ## Overview (KR)
 

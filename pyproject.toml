@@ -40,10 +40,8 @@
 [tool.ty]
   [tool.ty.environment]
     python-version="3.13"
-    # root 필드를 명시적으로 지정하여 경로 인식을 명확히 합니다.
     root=["."]
 
-  # 'src = ["app"]' 대신 아래와 같이 섹션을 분리합니다.
   [tool.ty.src]
     exclude             =["**/*.ipynb"] # 노트북이 쓰는 패키지는 설치하지 않으므로 제외
     include             =["TIL"]
@@ -102,8 +100,8 @@
     ]
 
     [tool.ruff.lint.per-file-ignores]
-      "**/tests/**/*.py"=["S101"]
-      "tests/**/*.py"   =["S101"]
+      "**/test_*.py" =["PLR2004", "S101"]
+      "tests/**/*.py"=["PLR2004", "S101"]
 
     [tool.ruff.lint.pydocstyle]
       # Google 스타일 또는 NumPy 스타일 중 선택 가능
@@ -140,16 +138,6 @@
     module               ="tests.*"
     # 외부 데코레이터(pytest.fixture 등)의 타입 정보가 없어도 허용합니다.
     disallow_untyped_decorators=false
-
-[tool.docstr-coverage]
-  badge         ="docs/coverage_badge.svg"
-  exclude       =["build", "docs", "setup.py", "tests"]
-  fail-under    =80                                     # 80%로 조정 (유연성 확보)
-  skip-class-def=false
-  skip-file-doc =false
-  skip-init     =true
-  skip-magic    =true
-  verbose       =2
 
 [tool.coverage.run]
   omit  =["**/__init__.py", "tests/*"]

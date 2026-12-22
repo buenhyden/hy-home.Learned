@@ -36,7 +36,7 @@ The current governance layout mixes multiple structures and stale path conventio
 - **REQ-PRD-FUN-07**: Active governance files must not contain stale path conventions or `file:///` links.
 - **REQ-PRD-FUN-08**: `.agent/` must remain as a compatibility layer rather than being removed in this pass.
 
-## Success Criteria
+## Success Metrics
 
 - **REQ-PRD-MET-01**: `docs/00.agent-governance/` top-level structure matches the example after the refactor.
 - **REQ-PRD-MET-02**: `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` are concise and load correctly by role.
@@ -64,7 +64,7 @@ The current governance layout mixes multiple structures and stale path conventio
 - The repository's current truth for commands and layout comes from `pyproject.toml`, `.github/workflows/ci.yml`, and the actual directory tree.
 - README synchronization is mandatory because the refactor changes how users and agents navigate the repository.
 
-## AI Agent Requirements (If Applicable)
+## AI Agent Requirements
 
 - **Allowed Actions**: Read, write, reorganize, and validate the governance and README files covered by this PRD.
 - **Disallowed Actions**: Edit existing written content in `docs/01~99/`; remove `.agent/`.
@@ -74,6 +74,6 @@ The current governance layout mixes multiple structures and stale path conventio
 ## Related Documents
 
 - **ARD**: `N/A`
-- **Spec**: `[../04.specs/00-agent-governance-refactor/spec.md]`
-- **Plan**: `[../05.plans/2026-03-26-agent-governance-refactor-plan.md]`
+- **Spec**: [Agent Governance Refactor Spec](../04.specs/00-agent-governance-refactor/spec.md)
+- **Plan**: [Agent Governance Refactor Plan](../05.plans/2026-03-26-agent-governance-refactor-plan.md)
 - **ADR**: `N/A`

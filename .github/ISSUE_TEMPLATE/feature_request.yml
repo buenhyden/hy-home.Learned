@@ -11,8 +11,8 @@ body:
   - type: input
     id: prd_link
     attributes:
-      label: PRD / ARD Link
-      description: Provide a link to the PRD (docs/01.prd) or ARD (docs/02.ard) for this feature.
+      label: PRD / Spec Link
+      description: Provide a link to the PRD (docs/01.prd) or Spec (docs/04.specs) for this feature.
     validations:
       required: true
   - type: textarea

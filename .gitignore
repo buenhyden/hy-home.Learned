@@ -19,18 +19,13 @@ build/
 .env
 .env.local
 .env.production
-npm-debug.log
-yarn-debug.log
-yarn-error.log
 
 # Testing
 coverage/
-.nyc_output/
 .pytest_cache/
 .coverage
 .coverage.*
 /report.html
-.vitest/
 tests/.tmp_validate_docs/
 tests/.tmp*/
 tests/tmp*/

@@ -2,8 +2,6 @@
 
 # Incident: [Incident Title]
 
-INC-YYYYMMDD-XXX / [Short Incident Title]
-
 > Use this template for `docs/10.incidents/YYYY/YYYY-MM-DD-<incident-title>.md`.
 >
 > Rules:
@@ -69,6 +67,6 @@ INC-YYYYMMDD-XXX / [Short Incident Title]
 
 - [ ] [Action] — Owner: [Name]
 
-## Postmortem Link
+## Related Documents
 
-- `[../../11.postmortems/YYYY/YYYY-MM-DD-<incident-title>.md]`
+- **Postmortem**: `[../../11.postmortems/YYYY/YYYY-MM-DD-<incident-title>.md]`

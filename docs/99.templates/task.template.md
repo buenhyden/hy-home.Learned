@@ -6,10 +6,10 @@
 >
 > Rules:
 >
-> - Task documents are traceability-first.
-> - Core behavior should default to TDD.
+> - Write failing tests first for core behavior.
+> - Every task must define evidence, including documentation-only work.
 > - Agent work must include eval tasks where applicable.
-> - This is the canonical execution-tracking location; feature-local task notes under `04.specs/` are secondary.
+> - This is the canonical execution-tracking location; a feature-local `tasks.md` under `04.specs/` is secondary.
 
 ---
 
@@ -22,45 +22,16 @@
 - **Parent Spec**: `[../04.specs/<feature-id>/spec.md]`
 - **Parent Plan**: `[../05.plans/YYYY-MM-DD-<feature>.md]`
 
-## Working Rules
-
-- Write failing tests first for core behavior.
-- Every task must define evidence.
-- Documentation-only work still needs validation evidence.
-- If a feature-local `tasks.md` exists under `04.specs/`, this document remains the execution-tracking source of truth.
-
 ## Task Table
 
 | Task ID | Description | Type | Parent Spec / Section | Parent Plan / Phase | Validation / Evidence | Owner | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | T-001 | [Action] | impl | SPC-001 / §2 | Phase 1 | `pytest ...` | [Name] | Todo |
 
-## Suggested Types
+## Task Types
 
-- `impl`
-- `test`
-- `eval`
-- `doc`
-- `ops`
-
-## Agent-specific Types (If Applicable)
-
-- `prompt`
-- `tool`
-- `memory`
-- `guardrail`
-- `eval`
-- `observability`
-
-## Phase View (Optional)
-
-### Phase 1
-
-- [ ] T-001 [Description]
-
-### Phase 2
-
-- [ ] T-002 [Description]
+- General: `impl`, `test`, `eval`, `doc`, `ops`
+- Agent work: `prompt`, `tool`, `memory`, `guardrail`, `observability`
 
 ## Verification Summary
 
