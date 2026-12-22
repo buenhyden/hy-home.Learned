@@ -39,7 +39,6 @@
 
 - `AGENTS.md`: 모든 에이전트가 읽는 공통 bootstrap
 - `CLAUDE.md`: `AGENTS.md`와 Claude provider note를 import하는 thin shim
-- `GEMINI.md`: `AGENTS.md`와 Gemini provider note를 import하는 thin shim
 
 ## 언어 정책
 
