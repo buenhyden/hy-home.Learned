@@ -16,7 +16,7 @@ The repository holds notebooks and Markdown, but its checks were set up for a Py
 ## Non-Goals & Out-of-Scope
 
 - **Non-goals**: A deployment or release process, a pull request size check, and automatic merging.
-- **Out of Scope**: GitHub repository settings, which `CONTRIBUTING.md` describes for the owner, and unused pytest plugins.
+- **Out of Scope**: Test plugins kept for future tests, as the [Unused Development Tools Plan](./2026-12-22-unused-dev-tools-plan.md) decided. The owner later asked to apply the GitHub settings as well; see T-010 in the task record.
 
 ## Work Breakdown
 
@@ -29,6 +29,7 @@ The repository holds notebooks and Markdown, but its checks were set up for a Py
 | PLN-005 | Delete the greeting and stale workflows; skip the labeler for Dependabot; update hooks with Dependabot | `.github/workflows/`, `.github/dependabot.yml` | VAL-PLN-001 |
 | PLN-006 | Limit the pull request checklist to what a person must judge | `.github/PULL_REQUEST_TEMPLATE.md` | VAL-PLN-001 |
 | PLN-007 | Describe the workflow for people and agents | `CONTRIBUTING.md`, `README.md`, `.github/ABOUT.md`, `docs/00.agent-governance/rules/` | VAL-PLN-001 |
+| PLN-008 | Remove the pytest plugins that only the old default options used | `pyproject.toml`, `uv.lock`, `.gitignore` | VAL-PLN-001 |
 
 ## Verification Plan
 
