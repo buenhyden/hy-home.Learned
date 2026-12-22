@@ -1,4 +1,4 @@
-<!-- Target: docs/07.guides//####-<topic>.md -->
+<!-- Target: docs/07.guides/####-<topic>.md -->
 
 # [Topic Name] Guide
 
@@ -52,4 +52,4 @@
 
 - **Spec**: `[../04.specs/<feature-id>/spec.md]`
 - **Operation**: `[../08.operations/<policy-or-standard>.md]`
-- **Runbook**: `[../09.runbooks/<topic>.md]`
+- **Runbook**: `[../09.runbooks/####-<topic>.md]`

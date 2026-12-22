@@ -1,4 +1,4 @@
-<!-- Target: docs/11.postmortems/YYYY-MM-DD-<incident-title>.md -->
+<!-- Target: docs/11.postmortems/YYYY/YYYY-MM-DD-<incident-title>.md -->
 
 # Postmortem: [Incident Title]
 

@@ -15,14 +15,13 @@ updates:
       default-days: 7
     labels:
       - 'dependencies'
-      - 'github-actions'
     groups:
       actions:
         patterns:
           - '*'
 
-  # Python (pip)
-  - package-ecosystem: 'pip'
+  # Python (uv)
+  - package-ecosystem: 'uv'
     directory: '/'
     schedule:
       interval: 'weekly'

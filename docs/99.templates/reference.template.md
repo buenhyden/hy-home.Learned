@@ -2,7 +2,7 @@
 
 # Reference: [Item Name]
 
-> Use this template for `docs/90.references/<topic>.md`.
+> Use this template for `docs/90.references/<category>/<item>.md`.
 
 ---
 
@@ -31,5 +31,5 @@
 
 ## Related Documents
 
-- **ARD**: `[../02.ard/####-<system-or-domain-name>.md]`
-- **Spec**: `[../04.specs/<feature-id>/spec.md]`
+- **ARD**: `[../../02.ard/####-<system-or-domain>.md]`
+- **Spec**: `[../../04.specs/<feature-id>/spec.md]`

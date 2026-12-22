@@ -12,8 +12,8 @@ body:
     id: spec_link
     attributes:
       label: Related Spec Link
-      description: Link to the spec in `specs/` (if available)
-      placeholder: https://github.com/<org>/<repo>/blob/main/specs/<file>.md
+      description: Link to the spec in `docs/04.specs/` (if available)
+      placeholder: https://github.com/<org>/<repo>/blob/main/docs/04.specs/<feature-id>/spec.md
     validations:
       required: false
   - type: textarea
@@ -50,8 +50,8 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: OS, runtime, browser, app version
-      placeholder: Ubuntu 24.04 / Node 20 / Chrome 122
+      description: OS, Python version, uv version
+      placeholder: Windows 11 / Python 3.13 / uv 0.12
     validations:
       required: true
   - type: dropdown

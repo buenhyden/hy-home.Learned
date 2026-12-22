@@ -67,9 +67,8 @@
 ## How to Run
 
 ```bash
-pytest tests/
-npm test
-python evals/run_feature_eval.py
+uv run pytest tests/
+uv run python evals/run_feature_eval.py
 ```
 
 ## Evidence & Reporting

@@ -20,4 +20,4 @@ Any automation scripts or workflows added to this directory must be idempotent a
 
 - **Idempotency**: Running a script twice should have the exact same effect as running it once (e.g., no corrupted state or duplicate data).
 - **Clear Boundaries**: Scripts should have single responsibilities and handle failures gracefully.
-- **No Hardcoded Secrets**: Scripts here MUST NEVER contain hardcoded API keys or passwords. They must fetch credentials securely from environment variables.
+- **No Hardcoded Secrets**: Scripts here must not contain hardcoded API keys or passwords. They must fetch credentials securely from environment variables.
