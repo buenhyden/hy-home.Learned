@@ -33,6 +33,10 @@
 - [Use case 1]
 - [Use case 2]
 
+## Preconditions
+
+- [Access, state, or tool needed before starting]
+
 ## Procedure or Checklist
 
 ### Checklist
@@ -60,6 +64,10 @@
 - [ ] [Recovery step 1]
 - [ ] [Recovery step 2]
 
+## Escalation
+
+- [When to escalate, and to whom]
+
 ## Agent Operations (If Applicable)
 
 - **Prompt Rollback**:
@@ -68,7 +76,7 @@
 - **Eval Re-run**:
 - **Trace Capture**:
 
-## Related Operational Documents
+## Related Documents
 
 - **Incident examples**: `[../10.incidents/YYYY/YYYY-MM-DD-<incident-title>.md]`
 - **Postmortem examples**: `[../11.postmortems/YYYY/YYYY-MM-DD-<incident-title>.md]`

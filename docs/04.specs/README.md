@@ -51,32 +51,16 @@
 ## 기본 문서 역할
 
 - `spec.md`: 기능 전체 설계, 계약, 비기능 요구, 검증 기준
-- `api-spec.md`: API 계약 상세
-- `agent-design.md`: Agent 역할, 도구, 메모리, 정책, 오케스트레이션
+- `api-spec.md`: HTTP/GraphQL/gRPC 계약, 엔드포인트, 스키마, 인증, 에러, 버저닝
+- `agent-design.md`: Agent 역할, 도구, 메모리, 정책, 오케스트레이션, 평가
 - `data-model.md`: 데이터 구조와 저장 전략
 - `tests.md`: TDD 기반 테스트 전략, 테스트 케이스, 평가 항목
 - `contracts/`: OpenAPI, gRPC proto, GraphQL schema 등 기계 가독 계약 파일
 
-## API Specifications
+## API Spec 위치
 
-이 디렉터리의 기능 또는 서비스 Spec 중 API 계약이 필요한 경우, 별도의 API Spec 문서를 사용한다.
-
-- 위치 예시:
-  - `docs/04.specs/<feature-id>/api-spec.md`
-- 사용 템플릿:
-  - `docs/99.templates/api-spec.template.md`
-
-### 역할 구분
-
-- 메인 Spec:
-  - 기능/서비스 전체 설계, 데이터 모델, 비기능 요구, 운영성, 관측성을 다룬다.
-- API Spec:
-  - HTTP/GraphQL/gRPC 계약, 엔드포인트, 스키마, 인증, 에러, 버저닝, 거버넌스를 상세히 정의한다.
-
-### 금지 규칙
-
-- API Spec을 `docs/api/` 같은 별도 최상위 문서 체계로 분리하지 않는다.
-- API Spec은 `04.specs` 아래 기능 단위 하위 문서로 유지한다.
+- API 계약은 `docs/04.specs/<feature-id>/api-spec.md`에 둔다.
+- `docs/api/` 같은 별도 최상위 문서 체계로 분리하지 않는다.
 
 ## Spec 작성 규칙
 
@@ -84,7 +68,7 @@
 2. Verification은 필수다.
 3. Acceptance Criteria와 테스트는 PRD에서 이어지고, 구현 검증은 Task와 연결된다.
 4. API가 있다면 API Spec 또는 계약 파일을 함께 둔다.
-5. Agent 설계가 있다면 아래 항목을 명시한다.
+5. Agent 설계가 있다면 `agent-design.md`에 아래 항목을 명시한다.
    - Agent Role & IO Contract
    - Tools & Tool Contract
    - Prompt/Policy Contract

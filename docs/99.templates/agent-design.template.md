@@ -20,9 +20,9 @@
 ## Parent Documents
 
 - **Spec**: `[./spec.md]`
-- **PRD**: `[../../01.prd/YYYY-MM-DD-feature.md]`
-- **ARD**: `[../../02.ard/0001-system.md]`
-- **Related ADRs**: `[../../03.adr/0001-example.md]`
+- **PRD**: `[../../01.prd/YYYY-MM-DD-<feature-or-system>.md]`
+- **ARD**: `[../../02.ard/####-<system-or-domain>.md]`
+- **Related ADRs**: `[../../03.adr/####-<short-title>.md]`
 
 ## Scope & Non-goals
 
@@ -85,7 +85,7 @@
 - **Offline Evals**:
 - **Online Signals**:
 - **Acceptance Thresholds**:
-- **Linked Task / Eval Docs**: `[../../06.tasks/YYYY-MM-DD-feature.md]`
+- **Linked Task / Eval Docs**: `[../../06.tasks/YYYY-MM-DD-<feature-or-stream>.md]`
 
 ## Observability
 
@@ -96,5 +96,5 @@
 ## Related Documents
 
 - **Tests**: `[./tests.md]`
-- **Operation**: `[../../08.operations/<policy>.md]`
+- **Operation**: `[../../08.operations/<policy-or-standard>.md]`
 - **Runbook**: `[../../09.runbooks/####-<topic>.md]`

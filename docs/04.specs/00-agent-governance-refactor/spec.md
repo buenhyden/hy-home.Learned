@@ -12,7 +12,7 @@ This spec owns the repository's governance entrypoints, the `docs/00.agent-gover
 
 ## Related Inputs
 
-- **PRD**: `[../../01.prd/2026-03-26-agent-governance-refactor.md]`
+- **PRD**: [Agent Governance Refactor PRD](../../01.prd/2026-03-26-agent-governance-refactor.md)
 - **ARD**: `N/A`
 - **Related ADRs**: `N/A`
 
@@ -58,11 +58,9 @@ This spec owns the repository's governance entrypoints, the `docs/00.agent-gover
 - `README.md`: Korean repository guide that reflects the final post-refactor state
 - `docs/00.agent-governance/README.md`: English governance hub README reflecting the final post-refactor state
 
-## API Contract (If Applicable)
+## Agent Design
 
-Not applicable.
-
-## Agent Role & IO Contract (If Applicable)
+### Role & IO Contract
 
 - **Agent Role**: Governance refactor executor
 - **Inputs**:
@@ -77,13 +75,13 @@ Not applicable.
   - New PRD and Spec
 - **Success Definition**: The final structure is consistent, minimal, example-aligned, and validated.
 
-## Tools & Tool Contract (If Applicable)
+### Tools & Tool Contract
 
 - **Tool List**: file reading, patch-based editing, shell-based validation
 - **Permission Boundary**: modify only the files explicitly in scope
 - **Failure Handling**: stop if validation repeatedly fails or if the final structure diverges from the example alignment
 
-## Prompt / Policy Contract (If Applicable)
+### Prompt / Policy Contract
 
 - **System / Instruction Contract**: Root files bootstrap the repository and route the agent to narrower scopes.
 - **Policy Constraints**:
@@ -92,20 +90,20 @@ Not applicable.
   - README files must reflect the completed structure, not a transitional state
 - **Versioning Rule**: Root governance files must carry `2026-03-26` as the effective refresh date
 
-## Memory & Context Strategy (If Applicable)
+### Memory & Context Strategy
 
 - **Short-term Context**: `AGENTS.md` -> `rules/bootstrap.md` -> `rules/persona.md` -> matching scope/provider file
 - **Long-term Memory**: optional `memory/` templates only
 - **Retrieval Boundary**: no broad load of unrelated scopes or legacy directories
 
-## Guardrails (If Applicable)
+### Guardrails
 
 - **Input Guardrails**: Do not derive repository reality from stale governance files when `pyproject.toml` or directory structure disagree.
 - **Output Guardrails**: Do not leave stale paths or deleted directories mentioned in active docs.
 - **Blocked Conditions**: stop if example alignment requires editing existing written content under `docs/01~99/`
 - **Escalation Rule**: escalate only if a required mutation would violate the immutable-docs constraint
 
-## Evaluation (If Applicable)
+### Evaluation
 
 - **Eval Types**:
   - structural scan
@@ -119,13 +117,10 @@ Not applicable.
 - **Datasets / Fixtures**: current repository tree and example governance tree
 - **How to Run**: shell-based validation commands captured in the Verification section
 
-## Edge Cases & Error Handling
+## Failure Modes, Fallback & Human Escalation
 
 - **Legacy Compatibility**: `.agent/` remains available, but only core compatibility entrypoints are refreshed in this pass.
 - **README Drift**: if structure changes late in the refactor, both README files must be updated again before final validation.
-
-## Failure Modes & Fallback / Human Escalation
-
 - **Failure Mode**: new governance tree is correct but README still describes removed folders
 - **Fallback**: update README files before final validation
 - **Human Escalation**: only if a requested deletion would require changing immutable docs under `docs/01~99/`
@@ -139,8 +134,6 @@ rg -n "[가-힣]" docs/00.agent-governance
 wc -l AGENTS.md GEMINI.md CLAUDE.md
 ```
 
-## Success Criteria & Verification Plan
-
 - **VAL-SPC-001**: `docs/00.agent-governance/` top-level matches the example alignment exactly.
 - **VAL-SPC-002**: Root entry files are minimal and provider import chains are valid.
 - **VAL-SPC-003**: Root `README.md` and governance `README.md` both reflect the final completed structure.
@@ -148,6 +141,6 @@ wc -l AGENTS.md GEMINI.md CLAUDE.md
 
 ## Related Documents
 
-- **Plan**: `[../../05.plans/2026-03-26-agent-governance-refactor-plan.md]`
+- **Plan**: [Agent Governance Refactor Plan](../../05.plans/2026-03-26-agent-governance-refactor-plan.md)
 - **Tasks**: `N/A`
 - **Runbook**: `N/A`

@@ -42,7 +42,7 @@
 
 ## 연결 규칙
 
-- Canonical Reference로 PRD/ARD/ADR/Spec/Plan을 명시한다.
+- Canonical Reference로 ARD/ADR/Spec/Plan을 명시한다.
 - 관련 Incident/Postmortem 링크를 둔다.
 
 ## Templates

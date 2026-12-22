@@ -5,6 +5,5 @@
 node_modules/
 dist/
 coverage/
-storybook-static/
 *.min.js
 package-lock.json

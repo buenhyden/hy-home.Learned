@@ -6,11 +6,10 @@
 >
 > Rules:
 >
-> - This document defines the verification strategy for the feature.
+> - This document defines the verification strategy and test inventory for the feature.
 > - Core behavior defaults to TDD.
 > - Agent functionality must include both software tests and eval coverage when applicable.
 > - Execution-tracking remains in `06.tasks/`.
-> - This document defines strategy and test inventory.
 
 ---
 

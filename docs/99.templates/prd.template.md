@@ -1,6 +1,6 @@
 <!-- Target: docs/01.prd/YYYY-MM-DD-<feature-or-system>.md -->
 
-# Product Requirements Document
+# [Feature or System Name] Product Requirements
 
 > Use this template for `docs/01.prd/YYYY-MM-DD-<feature-or-system>.md`.
 >
@@ -13,8 +13,6 @@
 > - Keep one `Overview (KR)` summary near the top.
 
 ---
-
-## [Feature or System Name] Product Requirements
 
 ## Overview (KR)
 
@@ -43,7 +41,11 @@
 - **REQ-PRD-FUN-01**: [Requirement]
 - **REQ-PRD-FUN-02**: [Requirement]
 
-## Success Criteria
+## Acceptance Criteria
+
+- **REQ-PRD-ACC-01**: Given [context], when [action], then [result]
+
+## Success Metrics
 
 - **REQ-PRD-MET-01**: [Metric and target]
 - **REQ-PRD-MET-02**: [Metric and target]
@@ -67,7 +69,7 @@
 
 ## Related Documents
 
-- **ARD**: `[../02.ard/####-system-or-domain.md]`
+- **ARD**: `[../02.ard/####-<system-or-domain>.md]`
 - **Spec**: `[../04.specs/<feature-id>/spec.md]`
 - **Plan**: `[../05.plans/YYYY-MM-DD-<feature>.md]`
 - **ADR**: `[../03.adr/####-<short-title>.md]`

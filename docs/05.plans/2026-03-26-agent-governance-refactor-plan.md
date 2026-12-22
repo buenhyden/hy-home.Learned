@@ -1,6 +1,6 @@
 # Agent Governance Refactor Plan
 
-> **Status:** Completed on 2026-03-26 and kept as a record. `GEMINI.md`, `.agent/`, `examples/00.agent-governance/`, and the fixed refresh date it mentions no longer apply. For current rules, see [Agent Governance Hub](../00.agent-governance/README.md).
+> **Status:** Completed on 2026-03-26 and kept as a record. `GEMINI.md`, `.agent/`, `examples/00.agent-governance/`, and the fixed refresh date it mentions no longer apply. The completion checkboxes were never ticked. For current rules, see [Agent Governance Hub](../00.agent-governance/README.md).
 
 ## Overview (KR)
 
@@ -167,7 +167,7 @@ docs/00.agent-governance/
 | Creating a governance model that ignores current repository reality | High | Treat `pyproject.toml`, `.github/workflows/ci.yml`, directory tree, and current docs indices as the source of truth. |
 | Drifting away from `examples/00.agent-governance/` over time | Medium | Reuse the example’s top-level structure exactly and record any intentional deviations in the new spec. |
 
-## Agent Rollout & Evaluation Gates (If Applicable)
+## Agent Rollout & Evaluation Gates
 
 - **Offline Eval Gate**:
   - `VAL-PLN-001` through `VAL-PLN-007` must pass before merge.

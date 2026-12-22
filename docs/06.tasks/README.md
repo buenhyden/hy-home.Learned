@@ -56,7 +56,6 @@
 - tool
 - memory
 - guardrail
-- eval
 - observability
 
 ## `04.specs`와의 관계

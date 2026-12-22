@@ -1,6 +1,6 @@
 <!-- Target: docs/04.specs/<feature-id>/spec.md -->
 
-# [Feature Name] Technical Specification (Spec)
+# [Feature Name] Specification
 
 > Use this template for `docs/04.specs/<feature-id>/spec.md`.
 >
@@ -10,11 +10,9 @@
 > - Verification is mandatory.
 > - If this feature exposes an external API, link a dedicated API Spec.
 > - Keep one `Overview (KR)` summary near the top.
-> - This document is the parent design doc; API contracts live in `api-spec.md` under the same feature directory.
+> - This document is the parent design doc; API contracts live in `api-spec.md` and agent behavior in `agent-design.md` under the same feature directory.
 
 ---
-
-# [Feature Name] Specification
 
 ## Overview (KR)
 
@@ -72,71 +70,29 @@ Contract-first 원칙: 이 기능이 외부 API를 제공하는 경우, 상세 A
   - `./contracts/service.proto`
   - `./contracts/schema.graphql`
 
-## Agent Role & IO Contract (If Applicable)
+## Agent Design (If Applicable)
 
-- **Agent Role**:
-- **Inputs**:
-- **Outputs**:
-- **Success Definition**:
+Agent 역할, 도구, 프롬프트, 메모리, 가드레일, 평가는 별도 Agent Design 문서에서 정의한다.
 
-## Tools & Tool Contract (If Applicable)
+- **Agent Design**: `[./agent-design.md]`
 
-- **Tool List**:
-- **Permission Boundary**:
-- **Failure Handling**:
+## Failure Modes, Fallback & Human Escalation
 
-## Prompt / Policy Contract (If Applicable)
-
-- **System / Instruction Contract**:
-- **Policy Constraints**:
-- **Versioning Rule**:
-
-## Memory & Context Strategy (If Applicable)
-
-- **Short-term Context**:
-- **Long-term Memory**:
-- **Retrieval Boundary**:
-
-## Guardrails (If Applicable)
-
-- **Input Guardrails**:
-- **Output Guardrails**:
-- **Blocked Conditions**:
-- **Escalation Rule**:
-
-## Evaluation (If Applicable)
-
-- **Eval Types**:
-- **Metrics**:
-- **Datasets / Fixtures**:
-- **How to Run**:
-
-## Edge Cases & Error Handling
-
-- **Error 1**:
-- **Error 2**:
-
-## Failure Modes & Fallback / Human Escalation
-
-- **Failure Mode**:
+- **Failure Mode / Edge Case**:
 - **Fallback**:
 - **Human Escalation**:
 
 ## Verification
 
-List the required commands, manual checks, or evidence capture steps.
-
-```bash
-[command 1]
-[command 2]
-uv run pytest tests/test_[feature].py
-uv run python evals/run_[feature]_eval.py
-```
-
-## Success Criteria & Verification Plan
+List each success criterion with the command, manual check, or evidence that proves it.
 
 - **VAL-SPC-001**:
 - **VAL-SPC-002**:
+
+```bash
+[command 1]
+uv run pytest tests/test_[feature].py
+```
 
 ## Related Documents
 

@@ -20,15 +20,6 @@
 | Severity | `SEV-1 / SEV-2 / SEV-3` |
 | Incident Document | `[../../10.incidents/YYYY/YYYY-MM-DD-<incident-title>.md]` |
 
-## Agent Metadata (If Applicable)
-
-- **Model Version**:
-- **Prompt Version**:
-- **Tool Set / Config**:
-- **Guardrail State**:
-- **Trace IDs**:
-- **Eval Run IDs**:
-
 ## Impact
 
 - **Affected Users or Systems**:
@@ -84,7 +75,7 @@
 - **Runbook updates**:
 - **Guardrail / Eval updates**:
 
-## Related Links
+## Related Documents
 
 - **Runbook**: `[../../09.runbooks/####-<topic>.md]`
 - **Operation**: `[../../08.operations/<policy-or-standard>.md]`
