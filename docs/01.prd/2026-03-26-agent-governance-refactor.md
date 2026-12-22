@@ -1,5 +1,7 @@
 # Agent Governance Refactor Product Requirements
 
+> **Status:** Completed on 2026-03-26 and kept as a record. `GEMINI.md`, `.agent/`, `examples/00.agent-governance/`, and the fixed refresh date it mentions no longer apply. For current rules, see [Agent Governance Hub](../00.agent-governance/README.md).
+
 ## Overview (KR)
 
 이 문서는 저장소의 AI Agent 거버넌스 구조를 최신 provider 가이드라인과 현재 저장소 구조에 맞게 정리하기 위한 요구사항을 정의한다. 목표는 토큰 효율, lazy loading, README 정확성, 그리고 provider별 thin entrypoint 구성을 동시에 달성하는 것이다.

@@ -1,5 +1,7 @@
 # Agent Governance Refactor Specification
 
+> **Status:** Completed on 2026-03-26 and kept as a record. `GEMINI.md`, `.agent/`, `examples/00.agent-governance/`, and the fixed refresh date it mentions no longer apply. For current rules, see [Agent Governance Hub](../../00.agent-governance/README.md).
+
 ## Overview (KR)
 
 이 문서는 에이전트 거버넌스 리팩터링의 기술 설계와 구현 계약을 정의한다. 루트 entrypoint 파일, `docs/00.agent-governance/` 구조, README 동기화 규칙, 그리고 `.agent` 호환성 처리 방식을 명확히 한다.

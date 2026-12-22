@@ -6,17 +6,12 @@ This directory is the canonical governance hub for AI agents in this repository.
 
 - `rules/`: bootstrap, checklist gates, persona routing, documentation protocol, quality checks
 - `scopes/`: task-layer instructions by execution domain
-- `providers/`: provider-specific runtime notes for Claude and Gemini
+- `providers/`: provider-specific runtime notes for Claude
 - `memory/`: optional reusable memory templates
 
 ## Mandatory Load Order
 
-1. Start from repository root `AGENTS.md`.
-2. Read `rules/bootstrap.md`.
-3. Complete `rules/pre-task-checklist.md`.
-4. Select persona in `rules/persona.md`.
-5. Load one matching scope file from `scopes/`.
-6. Load provider note from `providers/` only if runtime behavior is relevant.
+Follow the Lazy-Loading Sequence in `rules/bootstrap.md`. It is the only definition of the load order.
 
 ## Matrix And Validation Entry Points
 
@@ -27,7 +22,7 @@ This directory is the canonical governance hub for AI agents in this repository.
 ## Compliance Rules
 
 - Anchor implementation or documentation changes to `docs/01.prd/` or `docs/04.specs/`.
-- Track execution in `docs/05.plans/`.
+- Keep execution plans in `docs/05.plans/` and record evidence in `docs/06.tasks/`.
 - Keep active governance documents in this directory English-only.
 - Update affected README files when navigation, structure, or responsibilities change.
 
@@ -35,6 +30,3 @@ This directory is the canonical governance hub for AI agents in this repository.
 
 - Human-facing root guidance: Korean
 - AI-facing governance and technical operating docs: English
-
----
-_Last Updated: 2026-03-26_

@@ -11,6 +11,8 @@
 
 # Agent Governance Refactor Plan
 
+> **Status:** Completed on 2026-03-26 and kept as a record. `GEMINI.md`, `.agent/`, `examples/00.agent-governance/`, and the fixed refresh date it mentions no longer apply. For current rules, see [Agent Governance Hub](../00.agent-governance/README.md).
+
 ## Overview (KR)
 
 이 문서는 루트 `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, 그리고 `docs/00.agent-governance/`를 2026년 3월 기준 공식 가이드라인과 현재 저장소 상태에 맞게 재구성하기 위한 실행 계획서다. 목표는 토큰 사용량을 줄이면서도, AI Agent가 필요한 규칙만 지연 로딩하고, 작업별 persona와 rule을 정확히 활성화할 수 있는 구조를 만드는 것이다.

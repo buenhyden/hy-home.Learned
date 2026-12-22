@@ -49,7 +49,6 @@ Thumbs.db
 
 # Project-specific
 uploads/
-examples/.generated/
 .history/
 
 # opencode Skills

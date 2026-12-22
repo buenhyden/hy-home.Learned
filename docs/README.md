@@ -31,6 +31,3 @@
 - [11.postmortems](11.postmortems/README.md): 사후 분석
 - [90.references](90.references/README.md): 참고 문서
 - [99.templates](99.templates/README.md): 문서 템플릿
-
----
-_Last Updated: 2026-03-26_

@@ -12,7 +12,6 @@ config:
       - p
   MD024: false
 ignores:
-  - ".agent/"
   - ".git/"
   - ".history/"
   - ".mypy_cache/"
