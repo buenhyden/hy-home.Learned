@@ -31,7 +31,6 @@ Repository-wide bootstrap for all coding agents.
 ## Provider Entrypoints
 
 - Claude Code: [CLAUDE.md](./CLAUDE.md)
-- Gemini CLI: [GEMINI.md](./GEMINI.md)
 
 ## Verification Mandate
 
