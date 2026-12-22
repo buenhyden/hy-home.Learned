@@ -67,9 +67,12 @@
 
 ```bash
 uv sync --all-extras --dev
-uv run pre-commit run --all-files --hook-stage commit
+uv run pre-commit install
+uv run pre-commit run --all-files --hook-stage pre-commit
 uv run pre-commit run --all-files --hook-stage pre-push
 ```
+
+`pre-commit install`은 클론마다 한 번만 실행하면 됩니다. 커밋, 커밋 메시지, push 단계 훅이 함께 설치됩니다. 커밋 메시지 템플릿을 쓰려면 `git config commit.template .gitmessage`를 실행합니다.
 
 ## 거버넌스 기준 우선순위
 

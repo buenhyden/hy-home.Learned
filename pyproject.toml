@@ -51,7 +51,7 @@
 
   # 'src = ["app"]' 대신 아래와 같이 섹션을 분리합니다.
   [tool.ty.src]
-    exclude             =[]      # 제외할 경로 (필요 시 작성)
+    exclude             =["**/*.ipynb"] # 노트북이 쓰는 패키지는 설치하지 않으므로 제외
     include             =["TIL"]
     respect-ignore-files=true    # .gitignore 준수 여부
 
@@ -178,6 +178,7 @@
   # --html=report.html: 결과 보고서 생성
   # --self-contained-html: CSS를 포함한 단일 파일 생성
   addopts  ="--ignore=tests/load/ --cov=. --cov-report=term-missing -n auto --html=report.html --self-contained-html"
+  pythonpath=["."]
   testpaths=["TIL", "tests"]
   # 비동기 테스트 모드 자동 설정 (Strict 모드 권장)
   asyncio_default_fixture_loop_scope="function"

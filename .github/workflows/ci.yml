@@ -37,7 +37,7 @@ jobs:
         run: uv sync --all-extras --dev
 
       - name: Run fast checks (commit stage)
-        run: uv run pre-commit run --all-files --hook-stage commit
+        run: uv run pre-commit run --all-files --hook-stage pre-commit
           --show-diff-on-failure
 
       - name: Run heavy checks (pre-push stage)

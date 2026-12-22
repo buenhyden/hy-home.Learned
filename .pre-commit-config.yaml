@@ -1,8 +1,9 @@
 # .pre-commit-config.yaml
 fail_fast: false
 default_stages: [pre-commit]
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
 default_language_version:
-  node: "26.13.1"
+  node: "26.15.1"
 
 repos:
   # --- 1. 파일 시스템 및 기본 형식 검사 ---
@@ -25,7 +26,7 @@ repos:
         args: ['--pytest-test-first']
 
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.24.0 # 또는 최신 릴리스
+    rev: v0.25.0
     hooks:
       - id: markdownlint-cli2
         require_serial: true
@@ -38,25 +39,19 @@ repos:
       - id: validate-pyproject
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.38.2
+    rev: 0.40.0
     hooks:
       - id: check-dependabot
       - id: check-github-workflows
       - id: check-readthedocs
 
-  # - repo: https://github.com/codespell-project/codespell
-  #   rev: "v2.4.1"
-  #   hooks:
-  #     - id: codespell
-  #       args: ["-Lcrate"]
-
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: 'v0.11.0.1-1'
+    rev: v0.12.0.1
     hooks:
       - id: shellcheck
 
   - repo: https://github.com/rohaquinlop/complexipy-pre-commit
-    rev: v8.1.0
+    rev: v9.0.0
     hooks:
       - id: complexipy
         args: [--max-complexity-allowed=10]
@@ -64,7 +59,7 @@ repos:
   # --- 2. 코드 스타일 및 고속 린팅 (Ruff) ---
   - repo: https://github.com/astral-sh/ruff-pre-commit
     # Ruff version.
-    rev: v0.17.2
+    rev: v0.17.8
     hooks:
       # Run the linter.
       - id: ruff-check
@@ -101,7 +96,7 @@ repos:
         exclude: uv.lock
 
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.0
+    rev: v8.30.1
     hooks:
       - id: gitleaks
 
@@ -116,12 +111,7 @@ repos:
     hooks:
       - id: pip-audit
         name: pip-audit (Dependency Scan)
-        entry: uv run pip-audit --desc --strict --ignore-vuln CVE-2026-0994
-          --ignore-vuln CVE-2017-14158 --ignore-vuln CVE-2026-27205
-          --ignore-vuln CVE-2025-14009 --ignore-vuln CVE-2026-25990
-          --ignore-vuln CVE-2026-27026 --ignore-vuln CVE-2026-27024
-          --ignore-vuln CVE-2026-27025 --ignore-vuln CVE-2026-27199
-          --ignore-vuln CVE-2026-26331
+        entry: uv run pip-audit --desc --strict
         language: system
         files: ^(uv\.lock|pyproject\.toml)$
         pass_filenames: false
@@ -129,7 +119,7 @@ repos:
 
   # --- 5. 인프라 및 도커 검사 (Infrastructure) ---
   - repo: https://github.com/hadolint/hadolint
-    rev: v2.15.1
+    rev: v2.17.0
     hooks:
       - id: hadolint-docker
 
@@ -157,7 +147,7 @@ repos:
 
   # --- 7. 커밋 및 메시지 (Release) ---
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.19.3
+    rev: v4.20.6
     hooks:
       - id: commitizen
         stages: [commit-msg]

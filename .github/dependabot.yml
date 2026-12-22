@@ -38,12 +38,3 @@ updates:
         update-types:
           - 'minor'
           - 'patch'
-
-  # Docker (Optional - Keep if Dockerfile exists)
-  # - package-ecosystem: "docker"
-  #   directory: "/"
-  #   schedule:
-  #     interval: "weekly"
-  #   labels:
-  #     - "dependencies"
-  #     - "docker"
