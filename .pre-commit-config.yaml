@@ -1,6 +1,8 @@
 # .pre-commit-config.yaml
 fail_fast: false
 default_stages: [pre-commit]
+default_language_version:
+  node: "26.13.1"
 
 repos:
   # --- 1. 파일 시스템 및 기본 형식 검사 ---

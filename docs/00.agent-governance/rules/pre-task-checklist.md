@@ -25,6 +25,6 @@ This checklist is mandatory for governance-driven work.
 
 - [ ] Run stale-path and broken-link checks from `path-validation.md`.
 - [ ] Verify no Korean text exists in `docs/00.agent-governance/`.
-- [ ] Verify `CLAUDE.md` and `GEMINI.md` import chains are valid.
+- [ ] Verify the `CLAUDE.md` import chain is valid.
 - [ ] Verify root line-budget guidance in `quality-standards.md`.
 - [ ] Verify updated docs reflect final completed structure.
