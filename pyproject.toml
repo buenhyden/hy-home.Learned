@@ -1,6 +1,6 @@
 [project]
   dependencies   =[]
-  description    ="Add your description here"
+  description    ="Personal learning notes (TIL) and AI agent collaboration rules"
   name           ="hy-home-learned"
   readme         ="README.md"
   requires-python=">=3.13"

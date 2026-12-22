@@ -50,8 +50,8 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: OS, runtime, browser, app version
-      placeholder: Ubuntu 24.04 / Node 20 / Chrome 122
+      description: OS, Python version, uv version
+      placeholder: Windows 11 / Python 3.13 / uv 0.12
     validations:
       required: true
   - type: dropdown

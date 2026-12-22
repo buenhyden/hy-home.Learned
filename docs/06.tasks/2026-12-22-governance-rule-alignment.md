@@ -18,6 +18,11 @@
 | T-003 | Add the human-owner exception to the `meta` scope | doc | PLN-003 | VAL-PLN-001 | buenhyden | Done |
 | T-004 | Use the 40-line budget for `CLAUDE.md` | doc | PLN-004 | VAL-PLN-001: `CLAUDE.md` has 2 lines | buenhyden | Done |
 | T-005 | Remove unused pydantic, structlog, and FastAPI settings | ops | PLN-005 | VAL-PLN-004 | buenhyden | Done |
+| T-006 | Delete `rules/standards.md` | doc | PLN-006 | Only the March 2026 plan, a completed record, still names it | buenhyden | Done |
+| T-007 | Add `git-workflow.md` to the gates in `bootstrap.md` | doc | PLN-007 | VAL-PLN-001 | buenhyden | Done |
+| T-008 | Delete `cliff.toml` | ops | PLN-008 | No workflow, hook, or script refers to it | buenhyden | Done |
+| T-009 | Correct the project description and the bug report example | ops | PLN-009 | VAL-PLN-003 | buenhyden | Done |
+| T-010 | Pin GitHub Actions, turn off stored checkout credentials, and delete `.zizmor.yml` | ops | PLN-010 | VAL-PLN-005 | buenhyden | Done |
 
 ## Verification Summary
 
@@ -25,3 +30,4 @@
 - **VAL-PLN-002**: `pytest --collect-only` on a scratch copy collected one test from `TIL/` and one from `tests/`.
 - **VAL-PLN-003**: All commit-stage and pre-push hooks passed or had no files to check. `pip-audit` found no known vulnerabilities outside the ignore list in `.pre-commit-config.yaml`.
 - **VAL-PLN-004**: Before the change, mypy failed with `No module named 'pydantic'`. After it, mypy and ruff pass.
+- **VAL-PLN-005**: zizmor reported 6 findings before the change (5 high, 1 low), with or without `.zizmor.yml`. After it, zizmor reports none.
