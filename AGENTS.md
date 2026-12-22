@@ -10,6 +10,7 @@ Repository-wide bootstrap for all coding agents.
 - Follow [bootstrap](./docs/00.agent-governance/rules/bootstrap.md) and complete the mandatory [pre-task checklist](./docs/00.agent-governance/rules/pre-task-checklist.md).
 - Select persona and scope from [persona routing](./docs/00.agent-governance/rules/persona.md) before implementation.
 - Anchor every change to `docs/01.prd/` or `docs/04.specs/`, keep its execution plan in `docs/05.plans/`, and record evidence in `docs/06.tasks/`.
+- Small changes, such as typo and link fixes, skip the checklist, persona, and document steps above. See the Small-Change Exception in bootstrap.
 - Load instructions lazily, in the order given in bootstrap.
 
 ## Numeric Docs Taxonomy

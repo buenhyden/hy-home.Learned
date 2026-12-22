@@ -10,6 +10,13 @@ This file is the universal routing entrypoint for repository governance.
 - Complete `pre-task-checklist.md` before implementation work.
 - Select persona and scope before code or documentation mutations.
 
+## Small-Change Exception
+
+A small change needs no PRD, spec, plan, or evidence document, no `pre-task-checklist.md` pass, and no persona or scope selection. Still run the checks that the touched files require.
+
+- Small: typos, wording that keeps the meaning, formatting, broken links, and stale paths.
+- Not small: anything that changes behavior, a rule, a contract, a dependency, or CI. When unsure, treat the change as not small.
+
 ## Numeric Taxonomy
 
 | Stage | Path | Purpose |

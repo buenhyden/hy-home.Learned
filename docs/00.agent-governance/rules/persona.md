@@ -1,6 +1,6 @@
 # Persona Activation Protocol
 
-Agents must select the correct persona and scope before implementation.
+Agents must select the correct persona and scope before implementation, except for small changes as defined in `bootstrap.md`.
 
 ## Persona Routing
 
