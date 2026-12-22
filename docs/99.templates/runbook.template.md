@@ -1,8 +1,6 @@
 <!-- Target: docs/09.runbooks/####-<topic>.md -->
 
-# [topic Name] Runbook
-
-: [Service or Workflow Name]
+# [Topic Name] Runbook
 
 > Use this template for `docs/09.runbooks/####-<topic>.md`.
 >

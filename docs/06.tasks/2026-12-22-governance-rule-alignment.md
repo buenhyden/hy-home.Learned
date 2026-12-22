@@ -24,6 +24,8 @@
 | T-009 | Correct the project description and the bug report example | ops | PLN-009 | VAL-PLN-003 | buenhyden | Done |
 | T-010 | Pin GitHub Actions, turn off stored checkout credentials, and delete `.zizmor.yml` | ops | PLN-010 | VAL-PLN-005 | buenhyden | Done |
 | T-011 | Correct the commit template and remove leftover ruff and ty settings and comments | ops | PLN-011 | VAL-PLN-003, VAL-PLN-006 | buenhyden | Done |
+| T-012 | Correct six document templates | doc | PLN-012 | All runbook paths use `####-<topic>.md` | buenhyden | Done |
+| T-013 | Correct the issue form links and the Dependabot settings | ops | PLN-013 | VAL-PLN-003; the last `pip` pull request was on 2026-04-12. The first `uv` version update can only be confirmed after the merge | buenhyden | Done |
 
 ## Verification Summary
 

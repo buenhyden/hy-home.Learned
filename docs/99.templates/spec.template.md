@@ -27,7 +27,7 @@
 ## Related Inputs
 
 - **PRD**: `[../../01.prd/YYYY-MM-DD-<feature-or-system>.md]`
-- **ARD**: `[../../02.ard/####-<system-or-domain-name>.md]`
+- **ARD**: `[../../02.ard/####-<system-or-domain>.md]`
 - **Related ADRs**: `[../../03.adr/####-<short-title>.md]`
 
 ## Contracts
@@ -51,11 +51,14 @@
 
 ### Core Interfaces
 
-```typescript
-interface ExampleContract {
-  id: string;
-  name: string;
-}
+```python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class ExampleContract:
+    id: str
+    name: str
 ```
 
 ## API Contract (If Applicable)
@@ -139,4 +142,4 @@ uv run python evals/run_[feature]_eval.py
 
 - **Plan**: `[../../05.plans/YYYY-MM-DD-<feature>.md]`
 - **Tasks**: `[../../06.tasks/YYYY-MM-DD-<feature-or-stream>.md]`
-- **Runbook**: `[../../09.runbooks/<topic>.md]`
+- **Runbook**: `[../../09.runbooks/####-<topic>.md]`

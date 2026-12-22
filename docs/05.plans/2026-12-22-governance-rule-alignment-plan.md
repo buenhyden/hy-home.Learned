@@ -33,6 +33,8 @@ A prompt audit found rules that gave different answers to the same question, and
 | PLN-009 | Correct the placeholder project description and the bug report example | `pyproject.toml`, `.github/ISSUE_TEMPLATE/bug_report.yml` | VAL-PLN-003 |
 | PLN-010 | Pin the GitHub Actions to commit hashes, stop checkout from storing credentials, and delete the zizmor ignore file, which had no effect | `.github/workflows/*.yml`, `.zizmor.yml` | VAL-PLN-005 |
 | PLN-011 | Match the commit template to the types commitizen accepts and to this Python repository, and remove leftover settings and comments from another project | `.gitmessage`, `pyproject.toml` | VAL-PLN-003 and VAL-PLN-006 |
+| PLN-012 | Correct template paths and replace examples from other projects | `agent-design`, `guide`, `readme`, `reference`, `runbook`, and `spec` templates in `docs/99.templates/` | Runbook paths match the runbook template, and reference links climb two levels |
+| PLN-013 | Remove the link to Discussions, which is turned off, and a label that does not exist; switch Dependabot from `pip` to `uv` | `.github/ISSUE_TEMPLATE/config.yml`, `.github/dependabot.yml` | VAL-PLN-003, which validates the Dependabot file |
 
 Rule, scope, and provider paths are under `docs/00.agent-governance/`.
 
@@ -53,6 +55,7 @@ Rule, scope, and provider paths are under `docs/00.agent-governance/`.
 | --- | --- | --- |
 | Non-governance work no longer has to run the path checks | Low | Checks required by the touched files still apply, and CI runs pre-commit on all files |
 | Pinned actions do not pick up new releases by themselves | Low | Dependabot opens weekly update pull requests for GitHub Actions |
+| Dependabot opens more Python update pull requests after the switch to `uv` | Low | Minor and patch updates are grouped, with a 7-day cooldown and a limit of 10 open pull requests |
 
 ## Completion Criteria
 
