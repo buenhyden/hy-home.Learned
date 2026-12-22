@@ -5,6 +5,8 @@ on:
 
 jobs:
   labeler:
+    # Dependabot PR의 라벨은 dependabot.yml이 붙인다
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     permissions:
       contents: read
       pull-requests: write

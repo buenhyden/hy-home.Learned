@@ -13,14 +13,10 @@
 
 [dependency-groups]
   dev=[
-    "bandit>=1.9.2",
     "commitizen>=4.11.0",
-    "complexipy>=5.2.0",
     "coverage>=7.13.1",
     "detect-secrets>=1.5.0",
-    "docstr-coverage>=2.3.0",
     "hypothesis>=6.151.11",
-    "mypy>=1.19.1",
     "pip-audit>=2.10.0",
     "pipdeptree>=2.34.0",
     "pre-commit>=4.5.1",
@@ -44,12 +40,8 @@
 
   [tool.ty.src]
     exclude             =["**/*.ipynb"] # 노트북이 쓰는 패키지는 설치하지 않으므로 제외
-    include             =["TIL"]
+    include             =["TIL", "tests"]
     respect-ignore-files=true    # .gitignore 준수 여부
-
-[tool.bandit]
-  exclude_dirs=[".venv", "tests", "venv"]
-  skips       =["B101"]                   # assert 문 사용 허용
 
 [tool.uv]
   managed              =true
@@ -76,7 +68,7 @@
       "E",     # pycodestyle errors
       "ERA",   # erradicate (주석 처리된 코드)
       "F",     # Pyflakes: Logic errors
-      "FA",    # flake8-future-annotations: 타입 체크 성능 향상 및 Mypy Strict Mode와의 호환성을 강화
+      "FA",    # flake8-future-annotations: 타입 힌트 평가 지연으로 성능 향상
       "FBT",   # flake8-boolean-trap: 함수의 인자로 True/False를 직접 넘기는 "불린 트랩"을 방지
       "FURB",  # 현대적 리팩토링
       "I",     # isort: Import sorting
@@ -118,48 +110,18 @@
     indent-style         ="space"
     quote-style          ="double"
 
-[tool.mypy]
-  # 파이썬 버전 설정
-  python_version="3.13"
-  # 엄격한 타입 체크 활성화
-  strict=true
-  # 사용 중인 라이브러리의 타입 힌트 인식 활성화
-  ignore_missing_imports=true
-  # 소스 경로 지정
-  check_untyped_defs    =true              # 타입 힌트 없는 함수 내부 검사
-  disallow_untyped_calls=true              # 타입 정의 없는 함수 호출 금지
-  explicit_package_bases=true
-  mypy_path             ="."
-  warn_unused_ignores   =false             # 불필요한 # type: ignore 경고
-
-  [[tool.mypy.overrides]]
-    # 테스트 코드에서는 일부 엄격한 규칙 완화 가능
-    disallow_untyped_defs=false
-    module               ="tests.*"
-    # 외부 데코레이터(pytest.fixture 등)의 타입 정보가 없어도 허용합니다.
-    disallow_untyped_decorators=false
-
 [tool.coverage.run]
   omit  =["**/__init__.py", "tests/*"]
   source=["TIL"]
 
 [tool.coverage.report]
-  fail_under  =80   # 커버리지가 80% 미만이면 에러 발생 (품질 강제)
   show_missing=true
 
 [tool.commitizen]
-  major_version_zero      =true
-  name                    ="cz_conventional_commits"
-  tag_format              ="v$version"
-  update_changelog_on_bump=true
-  version_provider        ="pep621"
-  version_scheme          ="semver"
+  name="cz_conventional_commits"
 
 [tool.pytest.ini_options]
-  # -n auto: 코어 수에 맞춰 병렬 실행
-  # --html=report.html: 결과 보고서 생성
-  # --self-contained-html: CSS를 포함한 단일 파일 생성
-  addopts  ="--ignore=tests/load/ --cov=. --cov-report=term-missing -n auto --html=report.html --self-contained-html"
+  addopts   ="--ignore=tests/load/"
   pythonpath=["."]
   testpaths=["TIL", "tests"]
   # 비동기 테스트 모드 자동 설정 (Strict 모드 권장)

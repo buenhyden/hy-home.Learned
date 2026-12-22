@@ -5,13 +5,14 @@
 ## 현재 구조
 
 - `TIL/`: `TIL/YYYY/MM/` 아래에 쌓는 Jupyter 노트북 학습 기록
-- `tests/`: 저장소 전역 테스트 위치 (현재는 테스트 전략 문서만 있음)
+- `tests/`: 저장소 전역 테스트 (현재는 문서 무결성 테스트)
 - `scripts/`: 유지보수 스크립트 위치 (현재는 안내 문서만 있음)
 - `docs/`: 요구사항, 설계, 계획, 운영 기록을 담는 숫자형 문서 체계
 - `docs/00.agent-governance/`: AI Agent 전용 거버넌스 허브
 - `docs/99.templates/`: 새 문서를 시작할 때 복사하는 템플릿
 - `.github/workflows/ci.yml`: CI 진실 원천
-- `.pre-commit-config.yaml`: 커밋 단계와 pre-push 단계 검사 목록
+- `.pre-commit-config.yaml`: 단계별 검사 목록
+- `CONTRIBUTING.md`: 브랜치, 커밋, 리뷰, 검사 방법
 
 ## 문서 흐름
 
@@ -63,16 +64,7 @@
 - 테스트 위치: 단위 테스트는 `TIL/`의 소스 옆, 전역 테스트는 `tests/` (pytest 설정은 `pyproject.toml`)
 - CI 기준: `.github/workflows/ci.yml`
 
-대표 명령:
-
-```bash
-uv sync --all-extras --dev
-uv run pre-commit install
-uv run pre-commit run --all-files --hook-stage pre-commit
-uv run pre-commit run --all-files --hook-stage pre-push
-```
-
-`pre-commit install`은 클론마다 한 번만 실행하면 됩니다. 커밋, 커밋 메시지, push 단계 훅이 함께 설치됩니다. 커밋 메시지 템플릿을 쓰려면 `git config commit.template .gitmessage`를 실행합니다.
+설치, 검사 명령, 커밋과 리뷰 방법은 [CONTRIBUTING.md](./CONTRIBUTING.md)에 있습니다.
 
 ## 거버넌스 기준 우선순위
 
