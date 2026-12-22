@@ -2,14 +2,6 @@
 
 Agents must select the correct persona and scope before implementation.
 
-## Mandatory Gate
-
-Complete `pre-task-checklist.md` before persona declaration and task execution.
-
-## Mandatory Announcement Template
-
-> As the **[Persona]**, I am working in the **[Scope]** scope and following `docs/00.agent-governance/`. I will use `docs/01.prd/`, `docs/04.specs/`, and `docs/05.plans/` as execution anchors.
-
 ## Persona Routing
 
 | Persona | Typical Task | Scope File |

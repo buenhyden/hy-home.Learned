@@ -13,13 +13,14 @@ Use this file to validate path integrity and prevent stale references in active 
 - Legacy non-numeric docs paths (short-form stage folders from old layouts).
 - Invalid template path patterns like parent-directory template shortcuts.
 - URI-style filesystem links.
+- Removed files and layers: `GEMINI.md`, `.agent/`.
 
 ## Commands
 
 ### 1. Scan for stale path patterns
 
 ```bash
-rg -n "docs/(prd|specs|adr|agentic|manuals)|\.\./templates/|file:///" \
+rg -n "docs/(prd|specs|adr|agentic|manuals)|\.\./templates/|file:///|GEMINI\.md|\.agent/" \
   AGENTS.md CLAUDE.md docs/README.md docs/00.agent-governance \
   --glob '!docs/00.agent-governance/rules/path-validation.md'
 ```

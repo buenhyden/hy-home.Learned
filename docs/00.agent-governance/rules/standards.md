@@ -14,7 +14,7 @@ These standards apply to every task that uses the active governance system.
 
 - Requirements live in `docs/01.prd/`.
 - Technical contracts live in `docs/04.specs/`.
-- Execution history lives in `docs/05.plans/`.
+- Execution plans live in `docs/05.plans/`, and evidence lives in `docs/06.tasks/`.
 - Update impacted README files when structure or responsibilities change.
 
 ## Execution Posture
