@@ -57,7 +57,7 @@
 
 [tool.bandit]
   exclude_dirs=[".venv", "tests", "venv"]
-  skips       =["B101"]                   # assert 문 사용 허용 (FastAPI 등에서 가끔 사용 시)
+  skips       =["B101"]                   # assert 문 사용 허용
 
 [tool.uv]
   managed              =true
@@ -118,17 +118,6 @@
     [tool.ruff.lint.isort]
       known-first-party=["common", "src"]
 
-    [tool.ruff.lint.flake8-bugbear]
-      extend-immutable-calls=[
-        "fastapi.Body",
-        "fastapi.Cookie",
-        "fastapi.Depends",
-        "fastapi.Header",
-        "fastapi.Path",
-        "fastapi.Query",
-        "fastapi.Security",
-      ]
-
     [tool.ruff.lint.mccabe]
       max-complexity=10 # 복잡도 임계값 설정 (보통 10 이하 권장)
 
@@ -145,14 +134,13 @@
   python_version="3.13"
   # 엄격한 타입 체크 활성화
   strict=true
-  # 사용 중인 라이브러리(pydantic 등)의 타입 힌트 인식 활성화
+  # 사용 중인 라이브러리의 타입 힌트 인식 활성화
   ignore_missing_imports=true
   # 소스 경로 지정
   check_untyped_defs    =true              # 타입 힌트 없는 함수 내부 검사
   disallow_untyped_calls=true              # 타입 정의 없는 함수 호출 금지
   explicit_package_bases=true
   mypy_path             ="."
-  plugins               =["pydantic.mypy"]
   warn_unused_ignores   =false             # 불필요한 # type: ignore 경고
 
   [[tool.mypy.overrides]]
@@ -161,16 +149,6 @@
     module               ="tests.*"
     # 외부 데코레이터(pytest.fixture 등)의 타입 정보가 없어도 허용합니다.
     disallow_untyped_decorators=false
-
-[tool.structlog]
-  cache_logger_on_first_use=true
-  processors=[
-    "structlog.contextvars.merge_contextvars",
-    "structlog.processors.JSONRenderer()",
-    "structlog.processors.TimeStamper(fmt='iso')",
-    "structlog.processors.add_log_level",
-    "structlog.processors.format_exc_info",
-  ]
 
 [tool.docstr-coverage]
   badge         ="docs/coverage_badge.svg"
@@ -181,11 +159,6 @@
   skip-init     =true
   skip-magic    =true
   verbose       =2
-
-[tool.pydantic-mypy]
-  init_forbid_extra            =true
-  init_typed                   =true
-  warn_required_dynamic_aliases=true
 
 [tool.coverage.run]
   omit  =["**/__init__.py", "tests/*"]
@@ -208,7 +181,7 @@
   # --html=report.html: 결과 보고서 생성
   # --self-contained-html: CSS를 포함한 단일 파일 생성
   addopts  ="--ignore=tests/load/ --cov=. --cov-report=term-missing -n auto --html=report.html --self-contained-html"
-  testpaths=["libs/*/tests", "services/*/tests", "tests"]
+  testpaths=["TIL", "tests"]
   # 비동기 테스트 모드 자동 설정 (Strict 모드 권장)
   asyncio_default_fixture_loop_scope="function"
   asyncio_mode                      ="auto"

@@ -19,6 +19,7 @@
 - [04.specs](04.specs/README.md): 컴포넌트/기능별 상세 설계 명세 (Data, API, Logic, Agent-Design)
 - [05.plans](05.plans/README.md): 실행 계획 및 마일스톤 (Work Breakdown, Risks)
 - [06.tasks](06.tasks/README.md): 실제 구현 및 검증 작업 단위 (Task Table, Evidence)
+- [07.guides](07.guides/README.md): 사용 가이드, how-to, 온보딩
 - [08.operations](08.operations/README.md): 시스템 운영 정책 및 거버넌스
 - [09.runbooks](09.runbooks/README.md): 반복적 운영 작업의 실행 지침 (Step-by-step)
 - [10.incidents](10.incidents/README.md): 발생한 사고의 사실 기록 (Timeline, Mitigation)
@@ -141,7 +142,6 @@ cd {project-name}
 1. [README.md](./README.md) - 저장소 개요
 2. [docs/README.md](./docs/README.md) - 문서 체계 개요
 3. [AGENTS.md](./AGENTS.md) - Agent 규칙
-4. [ARCHITECTURE.md](./ARCHITECTURE.md) - 상위 구조 설명
 
 <!--
 ===============================================================================
@@ -200,7 +200,7 @@ SNIPPET: DOCS & GOVERNANCE
 이 영역의 각 문서는 가능한 경우 다음 중 하나 이상과 연결되어야 한다.
 
 - Product Requirements Document (PRD)
-- Architecture Requirements Document (ARD)
+- Architecture Reference Document (ARD)
 - Architecture Decision Record (ADR)
 - Specification (Spec)
 - Plan
@@ -210,7 +210,7 @@ SNIPPET: DOCS & GOVERNANCE
 
 ## Template Usage
 
-- 새 문서를 만들 때는 `{template-path}` 또는 `templates/` 아래의 적절한 템플릿을 사용한다.
+- 새 문서를 만들 때는 `docs/99.templates/` 아래의 적절한 템플릿을 사용한다.
 - 템플릿 없이 새 형식을 임의로 추가하기 전에 기존 문서 체계를 먼저 검토한다.
 - 동일 목적의 문서가 이미 존재하면 새 문서를 만들기보다 기존 문서를 확장하는 방식을 우선한다.
 
@@ -288,8 +288,8 @@ SNIPPET: INCIDENT / POSTMORTEM
 
 이 영역은 운영 중 학습과 대응 기록을 저장한다.
 
-- `incidents/` 는 장애 또는 이상 상황에서 **무슨 일이 발생했는지**, **영향 범위가 무엇인지**, **즉시 어떤 대응을 했는지**를 기록한다.
-- `postmortems/` 는 사건 이후 **근본 원인**, **기여 요인**, **재발 방지 조치**, **학습 내용**을 정리한다.
+- `10.incidents/` 는 장애 또는 이상 상황에서 **무슨 일이 발생했는지**, **영향 범위가 무엇인지**, **즉시 어떤 대응을 했는지**를 기록한다.
+- `11.postmortems/` 는 사건 이후 **근본 원인**, **기여 요인**, **재발 방지 조치**, **학습 내용**을 정리한다.
 
 ## Expected Record Shape
 

@@ -1,16 +1,5 @@
 # Agent Governance Refactor Plan
 
-> Use this template for `docs/05.plans/YYYY-MM-DD-<feature>.md`.
->
-> Rules:
->
-> - Every active plan must include explicit verification criteria.
-> - Plan explains execution order, risk control, and rollout strategy.
-
----
-
-# Agent Governance Refactor Plan
-
 > **Status:** Completed on 2026-03-26 and kept as a record. `GEMINI.md`, `.agent/`, `examples/00.agent-governance/`, and the fixed refresh date it mentions no longer apply. For current rules, see [Agent Governance Hub](../00.agent-governance/README.md).
 
 ## Overview (KR)
@@ -202,9 +191,9 @@ docs/00.agent-governance/
 
 ## Related Documents
 
-- **PRD**: `TBD - create docs/01.prd/2026-03-26-agent-governance-refactor.md during execution`
+- **PRD**: [Agent Governance Refactor PRD](../01.prd/2026-03-26-agent-governance-refactor.md)
 - **ARD**: `N/A for initial documentation-only planning unless structural architecture changes require one`
-- **Spec**: `TBD - create docs/04.specs/00-agent-governance-refactor/spec.md during execution`
+- **Spec**: [Agent Governance Refactor Spec](../04.specs/00-agent-governance-refactor/spec.md)
 - **ADR**: `Optional - add only if the team decides to formally preserve the dual-layer model (.agent compatibility + docs/00 canonical governance)`
 
 ## External References

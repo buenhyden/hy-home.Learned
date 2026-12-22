@@ -1,14 +1,17 @@
 # hy-home.Learned
 
-이 저장소는 개인 학습 자산과 AI Agent 협업 규칙을 함께 관리하는 Python 기반 지식 저장소입니다. 학습 노트는 `TIL/`에, 실행 가능한 문서 체계는 `docs/`에, 자동화와 검증 기준은 `.github/`에 모아 둡니다.
+이 저장소는 개인 학습 자산과 AI Agent 협업 규칙을 함께 관리하는 Python 기반 지식 저장소입니다. 학습 노트는 `TIL/`에, 실행 가능한 문서 체계는 `docs/`에, CI는 `.github/`에, 로컬과 CI가 함께 쓰는 검사 목록은 `.pre-commit-config.yaml`에 둡니다.
 
 ## 현재 구조
 
-- `TIL/`: 날짜 기반 학습 노트와 실험 기록
-- `tests/`: 저장소 전역 테스트 자산과 테스트 전략 문서
+- `TIL/`: `TIL/YYYY/MM/` 아래에 쌓는 Jupyter 노트북 학습 기록
+- `tests/`: 저장소 전역 테스트 위치 (현재는 테스트 전략 문서만 있음)
+- `scripts/`: 유지보수 스크립트 위치 (현재는 안내 문서만 있음)
 - `docs/`: 요구사항, 설계, 계획, 운영 기록을 담는 숫자형 문서 체계
 - `docs/00.agent-governance/`: AI Agent 전용 거버넌스 허브
+- `docs/99.templates/`: 새 문서를 시작할 때 복사하는 템플릿
 - `.github/workflows/ci.yml`: CI 진실 원천
+- `.pre-commit-config.yaml`: 커밋 단계와 pre-push 단계 검사 목록
 
 ## 문서 흐름
 
@@ -57,7 +60,7 @@
 - Python: `>=3.13`
 - Package manager / runner: `uv`
 - 주요 소스 영역: `TIL/`
-- 테스트 진입점: `tests/`
+- 테스트 위치: 단위 테스트는 `TIL/`의 소스 옆, 전역 테스트는 `tests/` (pytest 설정은 `pyproject.toml`)
 - CI 기준: `.github/workflows/ci.yml`
 
 대표 명령:

@@ -47,7 +47,7 @@ A small change needs no PRD, spec, plan, or evidence document, no `pre-task-chec
 ## Mandatory Gates
 
 - Before edits: run checklist sections in `pre-task-checklist.md`.
-- Before completion: run `path-validation.md` and `quality-standards.md`.
+- Before completion: run the checks that the touched files require. For governance edits, also run `path-validation.md` and `quality-standards.md`.
 
 ## Working Flow
 

@@ -126,8 +126,8 @@ List the required commands, manual checks, or evidence capture steps.
 ```bash
 [command 1]
 [command 2]
-pytest tests/[feature]_test.py
-python evals/run_[feature]_eval.py
+uv run pytest tests/test_[feature].py
+uv run python evals/run_[feature]_eval.py
 ```
 
 ## Success Criteria & Verification Plan

@@ -4,11 +4,11 @@ This file contains Claude Code-specific runtime behavior only.
 
 ## Core Behavior
 
-- Claude Code reads `CLAUDE.md`, not `AGENTS.md` directly.
+- When a `CLAUDE.md` exists, Claude Code does not load `AGENTS.md` by itself. The `@AGENTS.md` import is what loads it here, so keep that import.
 - Use a thin repository shim in `CLAUDE.md`:
   - `@AGENTS.md`
   - `@./docs/00.agent-governance/providers/claude.md`
-- Keep project `CLAUDE.md` concise. Recommended target is under 200 lines.
+- Keep project `CLAUDE.md` within the line budget in `../rules/quality-standards.md` (<= 40 lines).
 
 ## Loading And Modularity
 

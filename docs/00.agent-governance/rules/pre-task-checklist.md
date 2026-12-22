@@ -22,8 +22,14 @@ This checklist is mandatory before implementation work, as `bootstrap.md` requir
 
 ## Phase 3: Pre-Completion Gate
 
+For every task:
+
+- [ ] Run the checks that the touched files require.
+- [ ] Verify updated docs reflect final completed structure.
+
+For governance edits, also:
+
 - [ ] Run stale-path and broken-link checks from `path-validation.md`.
 - [ ] Verify no Korean text exists in `docs/00.agent-governance/`.
 - [ ] Verify the `CLAUDE.md` import chain is valid.
 - [ ] Verify root line-budget guidance in `quality-standards.md`.
-- [ ] Verify updated docs reflect final completed structure.

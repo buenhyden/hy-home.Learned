@@ -1,4 +1,4 @@
-<!-- Target: docs/07.guides//####-<topic>.md -->
+<!-- Target: docs/07.guides/####-<topic>.md -->
 
 # [Topic Name] Guide
 
