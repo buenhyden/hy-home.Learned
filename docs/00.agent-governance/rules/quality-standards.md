@@ -5,7 +5,7 @@ Use these checks before completing governance tasks.
 ## Required Checks
 
 - Verify active `docs/00.agent-governance/` structure and routing order.
-- Confirm `pre-task-checklist.md` gates were followed.
+- Confirm `pre-task-checklist.md` gates were followed, unless the change is small as defined in `bootstrap.md`.
 - Run `path-validation.md` checks for stale paths and broken references.
 - Scan `docs/00.agent-governance/` for Korean text.
 - Confirm `AGENTS.md` and `CLAUDE.md` remain concise.

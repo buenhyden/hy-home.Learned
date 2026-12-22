@@ -21,7 +21,7 @@ Follow the Lazy-Loading Sequence in `rules/bootstrap.md`. It is the only definit
 
 ## Compliance Rules
 
-- Anchor implementation or documentation changes to `docs/01.prd/` or `docs/04.specs/`.
+- Anchor implementation or documentation changes to `docs/01.prd/` or `docs/04.specs/`, except small changes as defined in `rules/bootstrap.md`.
 - Keep execution plans in `docs/05.plans/` and record evidence in `docs/06.tasks/`.
 - Keep active governance documents in this directory English-only.
 - Update affected README files when navigation, structure, or responsibilities change.

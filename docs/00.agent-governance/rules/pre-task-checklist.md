@@ -1,6 +1,6 @@
 # Pre-Task Checklist
 
-This checklist is mandatory before implementation work, as `bootstrap.md` requires.
+This checklist is mandatory before implementation work, as `bootstrap.md` requires. Small changes, as defined there, are exempt.
 
 ## Phase 1: Pre-Task Gate
 
