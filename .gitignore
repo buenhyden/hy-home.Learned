@@ -25,7 +25,6 @@ coverage/
 .pytest_cache/
 .coverage
 .coverage.*
-/report.html
 tests/.tmp_validate_docs/
 tests/.tmp*/
 tests/tmp*/

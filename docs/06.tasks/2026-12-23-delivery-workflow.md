@@ -18,10 +18,12 @@
 | T-003 | Remove four development dependencies and unused settings | ops | PLN-002 | VAL-PLN-001; `uv sync` removed 12 packages | buenhyden | Done |
 | T-004 | Add ty coverage for `tests/`, which mypy checked before | test | PLN-002 | VAL-PLN-001 | buenhyden | Done |
 | T-005 | Add the document test and simplify the pytest settings | test | PLN-003 | VAL-PLN-002: 6 tests | buenhyden | Done |
-| T-006 | Rework the CI workflow | ops | PLN-004 | VAL-PLN-001, VAL-PLN-003. The workflow itself has not run on GitHub yet | buenhyden | Done |
+| T-006 | Rework the CI workflow | ops | PLN-004 | VAL-PLN-001, VAL-PLN-003. Pull request #75 passed on GitHub. With the hook cache, the job took 21 seconds on #76, compared with 76 seconds before the change | buenhyden | Done |
 | T-007 | Delete two workflows; update the labeler and Dependabot settings | ops | PLN-005 | VAL-PLN-001 | buenhyden | Done |
 | T-008 | Rewrite the pull request template | doc | PLN-006 | VAL-PLN-001 | buenhyden | Done |
 | T-009 | Add the contribution guide and update related documents | doc | PLN-007 | VAL-PLN-001 | buenhyden | Done |
+| T-010 | Apply the `main` ruleset and the merge settings | ops | Risks & Mitigations | Read back through the GitHub API on 2026-12-23: active, no bypass, `quality-checks` required, merge commits only | buenhyden | Done |
+| T-011 | Remove `pytest-html`, `pytest-metadata`, and `pytest-xdist`, which only the old default pytest options used | ops | PLN-008 | VAL-PLN-001 | buenhyden | Done |
 
 ## Verification Summary
 
