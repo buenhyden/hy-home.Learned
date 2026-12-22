@@ -6,9 +6,7 @@ Use these checks before completing governance tasks.
 
 - Verify active `docs/00.agent-governance/` structure and routing order.
 - Confirm `pre-task-checklist.md` gates were followed, unless the change is small as defined in `bootstrap.md`.
-- Run `path-validation.md` checks for stale paths and broken references.
-- Scan `docs/00.agent-governance/` for Korean text.
-- Confirm `AGENTS.md` and `CLAUDE.md` remain concise.
+- Run the `path-validation.md` command. It covers stale paths, broken links, Korean text, line budgets, and `CLAUDE.md` imports.
 - Review README accuracy after structural or navigation changes.
 
 ## Repository Reality Checks
@@ -16,6 +14,7 @@ Use these checks before completing governance tasks.
 Governance references must agree with:
 
 - `pyproject.toml`
+- `.pre-commit-config.yaml`
 - `.github/workflows/ci.yml`
 - current repository tree
 
@@ -26,5 +25,5 @@ Governance references must agree with:
 
 ## Line-Budget Guidance
 
-- `AGENTS.md`: keep concise, recommended <= 80 lines
-- `CLAUDE.md`: thin shim, recommended <= 40 lines
+- `AGENTS.md`: keep concise, at most 80 lines
+- `CLAUDE.md`: thin shim, at most 40 lines

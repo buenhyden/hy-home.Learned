@@ -1,10 +1,15 @@
 name: CI
 
 on:
-  push:
-    branches: ['main']
   pull_request:
     branches: ['main']
+  # 병합 결과는 PR에서 이미 검사한다. main에서는 PR들이 함께 쓸 훅 캐시를 만들 때만 실행한다.
+  push:
+    branches: ['main']
+    paths:
+      - '.pre-commit-config.yaml'
+      - '.python-version'
+      - '.github/workflows/ci.yml'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -14,32 +19,50 @@ permissions:
   contents: read
 
 jobs:
+  # 브랜치 보호의 필수 검사 이름이므로 바꾸면 GitHub ruleset도 함께 바꿔야 한다.
   quality-checks:
-    permissions:
-      contents: read
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0 # 커밋 메시지와 변경 파일 비교에 이력이 필요하다
           persist-credentials: false
 
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: 'latest'
-          enable-cache: true
-
-      - name: Set up Python
-        run: uv python install 3.13
+          enable-cache: false # 설치 1초, 캐시 저장 4초
 
       - name: Install Dependencies
-        run: uv sync --all-extras --dev
+        id: deps
+        run: |
+          uv sync --locked
+          echo "python=$(uv run python -c 'import platform; print(platform.python_version())')" >> "$GITHUB_OUTPUT"
 
-      - name: Run fast checks (commit stage)
-        run: uv run pre-commit run --all-files --hook-stage pre-commit
-          --show-diff-on-failure
+      - name: Cache pre-commit environments
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ runner.os }}-${{ steps.deps.outputs.python }}-${{ hashFiles('.pre-commit-config.yaml') }}
 
-      - name: Run heavy checks (pre-push stage)
+      - name: Check commit messages
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: uv run cz check --rev-range "$BASE_SHA..$HEAD_SHA"
+
+      - name: Run commit-stage checks
+        run: uv run pre-commit run --all-files --hook-stage pre-commit --show-diff-on-failure
+
+      - name: Run tests (pre-push stage)
         run: uv run pre-commit run --all-files --hook-stage pre-push
-          --show-diff-on-failure
+
+      - name: Audit changed dependencies
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: uv run pre-commit run pip-audit --hook-stage manual --from-ref "$BASE_SHA" --to-ref HEAD

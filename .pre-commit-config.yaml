@@ -1,17 +1,24 @@
-# .pre-commit-config.yaml
+# 단계별 역할과 실행 방법은 CONTRIBUTING.md를 참고한다.
 fail_fast: false
 default_stages: [pre-commit]
 default_install_hook_types: [pre-commit, commit-msg, pre-push]
 default_language_version:
   node: "26.15.1"
 
+# 로컬 훅은 PATH의 uv가 아니라 pre-commit이 따로 설치한 uv를 쓴다. PC마다 PATH가 달라도 같게 동작한다.
 repos:
   # --- 1. 파일 시스템 및 기본 형식 검사 ---
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
+      # 아래 세 훅은 자체 stages가 default_stages보다 우선해 pre-push에서도 실행되므로 직접 지정한다.
       - id: check-added-large-files
         args: [--maxkb=500]
+        stages: [pre-commit]
+      - id: end-of-file-fixer
+        stages: [pre-commit]
+      - id: trailing-whitespace
+        stages: [pre-commit]
       - id: check-case-conflict
       - id: check-merge-conflict
       - id: check-symlinks
@@ -19,9 +26,7 @@ repos:
       - id: check-toml
       - id: check-json
       - id: debug-statements
-      - id: end-of-file-fixer
       - id: mixed-line-ending
-      - id: trailing-whitespace
       - id: name-tests-test
         args: ['--pytest-test-first']
 
@@ -30,8 +35,6 @@ repos:
     hooks:
       - id: markdownlint-cli2
         require_serial: true
-        # 필요시 파일 확장자/경로를 args로 조정 가능
-        # args: ["**/*.md"]
 
   - repo: https://github.com/abravalheri/validate-pyproject
     rev: v0.27
@@ -42,52 +45,27 @@ repos:
     rev: 0.40.0
     hooks:
       - id: check-dependabot
-      - id: check-github-workflows
-      - id: check-readthedocs
 
-  - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.12.0.1
-    hooks:
-      - id: shellcheck
-
-  - repo: https://github.com/rohaquinlop/complexipy-pre-commit
-    rev: v9.0.0
-    hooks:
-      - id: complexipy
-        args: [--max-complexity-allowed=10]
-
-  # --- 2. 코드 스타일 및 고속 린팅 (Ruff) ---
+  # --- 2. 코드 스타일, 보안, 복잡도, 문서화 (Ruff) ---
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    # Ruff version.
     rev: v0.17.8
     hooks:
-      # Run the linter.
       - id: ruff-check
         args: [--fix]
-      # Run the formatter.
       - id: ruff-format
 
-  # --- 3. 정적 타입 검사 계층화 (Ty) ---
+  # --- 3. 타입 검사 (ty) ---
   - repo: local
     hooks:
       - id: ty-check
-        name: ty (fast type check)
+        name: ty (type check)
         entry: uv run ty check
-        language: system
+        language: python
+        additional_dependencies: [uv]
         types: [python]
         pass_filenames: false
 
-      - id: mypy-check
-        name: mypy (strict type check)
-        entry: bash -c 'if find . -type f -name "*.py" -not -path "*/.*" | grep -q .;
-          then uv run mypy --strict .; else echo "No Python files (.py) found to
-          check. Skipping Mypy."; fi'
-        language: system
-        types: [python]
-        pass_filenames: false
-        stages: [pre-push]
-
-  # --- 4. 보안 감사 (Security) ---
+  # --- 4. 비밀정보 검사 ---
   - repo: https://github.com/Yelp/detect-secrets
     rev: v1.5.0
     hooks:
@@ -95,71 +73,58 @@ repos:
         args: ['--baseline', '.secrets.baseline']
         exclude: uv.lock
 
-  - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.1
-    hooks:
-      - id: gitleaks
-
-  - repo: https://github.com/PyCQA/bandit
-    rev: 1.9.4
-    hooks:
-      - id: bandit
-        args: ['-c', 'pyproject.toml']
-        additional_dependencies: ['bandit[toml]']
-
-  - repo: local
-    hooks:
-      - id: pip-audit
-        name: pip-audit (Dependency Scan)
-        entry: uv run pip-audit --desc --strict
-        language: system
-        files: ^(uv\.lock|pyproject\.toml)$
-        pass_filenames: false
-        stages: [pre-push]
-
-  # --- 5. 인프라 및 도커 검사 (Infrastructure) ---
-  - repo: https://github.com/hadolint/hadolint
-    rev: v2.17.0
-    hooks:
-      - id: hadolint-docker
-
+  # --- 5. GitHub Actions 문법과 보안 ---
   - repo: https://github.com/rhysd/actionlint
     rev: v1.7.12
     hooks:
-      - id: actionlint # GitHub Actions 워크플로우 검사
-
-  # --- 6. 문서 및 정합성 검사 (Content) ---
+      - id: actionlint
 
   - repo: local
     hooks:
-      - id: docstr-coverage
-        name: docstr-coverage (80%+)
-        entry: uv run docstr-coverage TIL/ --fail-under=80
-        language: system
-        files: ^TIL/.*\.py$
+      - id: zizmor
+        name: zizmor (GitHub Actions security)
+        entry: uv run zizmor --offline .github
+        language: python
+        additional_dependencies: [uv]
+        files: ^\.github/(workflows/.*|dependabot)\.ya?ml$
         pass_filenames: false
+
+  # --- 6. 의존성 ---
+  - repo: local
+    hooks:
       - id: uv-lock-check
         name: uv-lock check
         entry: uv lock --check
-        language: system
+        language: python
+        additional_dependencies: [uv]
         files: ^(pyproject\.toml|uv\.lock)$
         pass_filenames: false
 
-  # --- 7. 커밋 및 메시지 (Release) ---
+      # CI가 의존성 변경 PR에서만 실행한다. main의 새 취약점은 Dependabot 알림이 맡는다.
+      - id: pip-audit
+        name: pip-audit (dependency scan)
+        entry: uv run pip-audit --desc --strict
+        language: python
+        additional_dependencies: [uv]
+        files: ^(pyproject\.toml|uv\.lock)$
+        pass_filenames: false
+        stages: [manual]
+
+  # --- 7. 커밋 메시지 ---
   - repo: https://github.com/commitizen-tools/commitizen
     rev: v4.21.0
     hooks:
       - id: commitizen
         stages: [commit-msg]
 
-  # --- 8. 테스트 실행 (Testing) ---
+  # --- 8. 테스트 ---
   - repo: local
     hooks:
       - id: pytest-check
-        name: pytest (Run Tests)
-        entry: bash -c 'if [ -d "tests" ]; then uv run pytest; else echo "Tests
-          directory not found. Skipping pytest."; fi'
-        language: system
-        types: [python]
+        name: pytest
+        entry: uv run pytest
+        language: python
+        additional_dependencies: [uv]
+        always_run: true # 파일 삭제로 깨진 링크도 찾아야 한다
         pass_filenames: false
         stages: [pre-push]

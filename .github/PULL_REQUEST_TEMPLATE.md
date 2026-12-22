@@ -1,30 +1,22 @@
-# Pull Request Template
+# PR 요약
 
-## Summary of Changes
+<!-- 제목은 커밋 메시지와 같은 형식으로 씁니다. 예: docs: 설치 안내 수정 -->
 
-Provide a brief overview of the changes introduced in this PR.
+## 무엇을, 왜 바꿨나요
 
-## Related Issues
+## 근거 문서
 
-- Closes # (if applicable)
+<!-- 관련 Spec, Plan, Task 링크를 적습니다. 오타나 링크 수정 같은 작은 변경은 "작은 변경"이라고 적습니다. -->
 
-## Type of Change
+## 자가 리뷰
 
-- [ ] ✨ Feat (New feature)
-- [ ] 🐛 Fix (Bug fix)
-- [ ] 📝 Docs (Documentation updates)
-- [ ] ♻️ Refactor (Code improvement without functional changes)
-- [ ] 🧪 Test (Adding or fixing tests)
-- [ ] ⚙️ CI/CD (Pipeline or infrastructure changes)
-- [ ] 🔧 Chore (Dependencies, settings, or cleanup)
+형식, 린트, 타입, 테스트, 링크, 커밋 메시지는 CI가 검사합니다. 아래는 사람이 확인합니다.
 
-## Checklist
+- [ ] 한 가지 목적만 담았고 관련 없는 변경이 없습니다.
+- [ ] 로직과 설정이 의도대로 동작하고, 더 단순한 방법이 없는지 살펴봤습니다.
+- [ ] 비밀정보나 개인정보가 없고, 새 권한과 의존성은 꼭 필요한 것입니다.
+- [ ] 문서가 바뀐 구조와 동작에 맞습니다.
 
-- [ ] I have verified that all tests pass locally.
-- [ ] I have formatted and linted the code using `ruff`.
-- [ ] I have added/updated documentation where necessary.
-- [ ] My changes follow the project's governance and standards.
+## 검증 결과
 
-## Screenshots / Evidence (if applicable)
-
-Add any relevant media here.
+<!-- CI가 확인하지 못하는 내용만 적습니다. 없으면 "CI로 충분함"이라고 적습니다. -->

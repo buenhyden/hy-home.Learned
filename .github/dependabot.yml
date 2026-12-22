@@ -15,8 +15,24 @@ updates:
       default-days: 7
     labels:
       - 'dependencies'
+      - 'ci-cd'
     groups:
       actions:
+        patterns:
+          - '*'
+
+  # pre-commit hooks
+  - package-ecosystem: 'pre-commit'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    cooldown:
+      default-days: 7
+    labels:
+      - 'dependencies'
+      - 'ci-cd'
+    groups:
+      pre-commit-hooks:
         patterns:
           - '*'
 
